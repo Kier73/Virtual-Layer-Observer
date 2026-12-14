@@ -26,11 +26,18 @@ STATUS_FITTED = "FITTED"
 STATUS_CERTIFIED = "CERTIFIED"
 STATUS_REFUTED = "REFUTED"
 
+# Canonical lowercase Virtual Layer epistemic tags (aligned with vl.triad & VL-Math OperationalLTS)
+VL_STATUS_CERTIFIED_GROUND = "certified_ground"
+VL_STATUS_HYPOTHESIS = "hypothesis"
+VL_STATUS_REFUSED = "refused"
 
-def canonical_sha256(obj: Any) -> str:
-    """Deterministic SHA-256 over canonical integer-only JSON."""
-    raw = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(raw).hexdigest()
+K3_FALSE = "false"
+K3_UNKNOWN = "unknown"
+K3_TRUE = "true"
+
+DOMAIN_OBSERVATION_TRACE = "vlo.observation-trace.v1"
+DOMAIN_VIRTUAL_LAYER_CAPSULE = "vlo.capsule.v1"
+DOMAIN_CI_LEDGER = "vlo.ci-ledger.v1"
 
 
 def contains_float_value(obj: Any) -> bool:
@@ -42,6 +49,76 @@ def contains_float_value(obj: Any) -> bool:
     if isinstance(obj, (list, tuple)):
         return any(contains_float_value(x) for x in obj)
     return False
+
+
+def canonical_bytes(obj: Any) -> bytes:
+    """Deterministic compact sorted UTF-8 JSON bytes (ensure_ascii=False, zero floats).
+
+    Matches `vl.canonical.canonical_bytes` byte-for-byte on all integer-pure payloads.
+    """
+    if contains_float_value(obj):
+        raise ValueError("SAVCE violation: float value rejected in canonical_bytes")
+    return json.dumps(
+        obj,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8", errors="strict")
+
+
+def domain_sha256(domain: str, obj: Any) -> str:
+    """Domain-separated SHA-256 matching `vl.canonical.domain_digest`:
+    SHA256(domain_utf8 || 0x00 || canonical_bytes(obj)).
+    """
+    if type(domain) is not str or not domain or "\x00" in domain:
+        raise ValueError("Invalid domain tag for domain_sha256")
+    h = hashlib.sha256()
+    h.update(domain.encode("utf-8", errors="strict"))
+    h.update(b"\x00")
+    h.update(canonical_bytes(obj))
+    return h.hexdigest()
+
+
+def canonical_sha256(obj: Any, domain: Optional[str] = None) -> str:
+    """Deterministic SHA-256 over canonical integer-only UTF-8 JSON (optionally domain-separated)."""
+    if domain is not None:
+        return domain_sha256(domain, obj)
+    return hashlib.sha256(canonical_bytes(obj)).hexdigest()
+
+
+def to_vl_epistemic_tag(status: str, conflict_h1: bool = False) -> Dict[str, Any]:
+    """Map VLO status + H^1 conflict bit to canonical Virtual Layer epistemic & K3+conflict tags.
+
+    Fail-closed invariant: an unresolved H^1 obstruction (`conflict_h1=True`) never certifies.
+    """
+    h1_flag = bool(conflict_h1)
+    norm = str(status).strip().upper()
+    if norm in (STATUS_CERTIFIED, "CERTIFIED_GROUND"):
+        if h1_flag:
+            return {
+                "epistemic_status": VL_STATUS_REFUSED,
+                "k3_status": K3_UNKNOWN,
+                "conflict_h1": True,
+            }
+        return {
+            "epistemic_status": VL_STATUS_CERTIFIED_GROUND,
+            "k3_status": K3_TRUE,
+            "conflict_h1": False,
+        }
+    if norm in (STATUS_FITTED, "HYPOTHESIS", "OBSERVED"):
+        return {
+            "epistemic_status": VL_STATUS_HYPOTHESIS,
+            "k3_status": K3_UNKNOWN,
+            "conflict_h1": h1_flag,
+        }
+    if norm in (STATUS_REFUTED, "REFUSED"):
+        return {
+            "epistemic_status": VL_STATUS_REFUSED,
+            "k3_status": K3_FALSE,
+            "conflict_h1": h1_flag,
+        }
+    raise ValueError("Unsupported VLO epistemic status: " + str(status))
 
 
 @dataclass
@@ -77,14 +154,17 @@ class ObservationTrace:
         return (self.probed_bytes * 1_000_000) // self.remote_total_bytes
 
     def provenance_hash(self) -> str:
-        return canonical_sha256({
-            "trace_id": self.trace_id,
-            "modality": self.modality,
-            "target_name": self.target_name,
-            "probed_bytes": self.probed_bytes,
-            "remote_total_bytes": self.remote_total_bytes,
-            "packet_count": len(self.packets),
-        })
+        return domain_sha256(
+            DOMAIN_OBSERVATION_TRACE,
+            {
+                "trace_id": self.trace_id,
+                "modality": self.modality,
+                "target_name": self.target_name,
+                "probed_bytes": self.probed_bytes,
+                "remote_total_bytes": self.remote_total_bytes,
+                "packet_count": len(self.packets),
+            },
+        )
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -133,6 +213,18 @@ class VirtualLayerCapsule:
     fp_compute_count: int
     status: str
     details: Dict[str, Any] = field(default_factory=dict)
+    conflict_h1: bool = False
+
+    def vl_epistemic_tag(self) -> Dict[str, Any]:
+        return to_vl_epistemic_tag(self.status, conflict_h1=self.conflict_h1)
+
+    def domain_digest(self) -> str:
+        return domain_sha256(DOMAIN_VIRTUAL_LAYER_CAPSULE, self.to_dict())
 
     def to_dict(self) -> Dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        tag = self.vl_epistemic_tag()
+        d["vl_epistemic_status"] = tag["epistemic_status"]
+        d["k3_status"] = tag["k3_status"]
+        d["conflict_h1"] = tag["conflict_h1"]
+        return d

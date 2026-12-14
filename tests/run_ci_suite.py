@@ -20,7 +20,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from vl_observer.contracts import canonical_sha256, contains_float_value
+from vl_observer.contracts import (
+    DOMAIN_CI_LEDGER,
+    contains_float_value,
+    domain_sha256,
+)
 from vl_observer.phase3_translator.certifier import (
     audit_binary_fp_compute_count,
     audit_c11_source_zero_float,
@@ -153,7 +157,7 @@ def main() -> int:
         "contains_float": False,
     }
     ledger["contains_float"] = contains_float_value(ledger)
-    ledger["ledger_sha256"] = canonical_sha256(ledger)
+    ledger["ledger_sha256"] = domain_sha256(DOMAIN_CI_LEDGER, ledger)
 
     out_path = os.path.join(ROOT, "build", "vlo_v0_5_ci_ledger.json")
     with open(out_path, "w", encoding="utf-8") as f:

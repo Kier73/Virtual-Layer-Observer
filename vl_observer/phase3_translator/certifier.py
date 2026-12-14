@@ -137,7 +137,7 @@ def certify_capsule(capsule: VirtualLayerCapsule, ast_violations: int) -> Virtua
 
     capsule.ast_float_violations = ast_violations
     capsule.fp_compute_count = fp_total
-    if capsule.parity_lsb_drift == 0 and ast_violations == 0 and fp_total == 0:
+    if capsule.parity_lsb_drift == 0 and ast_violations == 0 and fp_total == 0 and not capsule.conflict_h1:
         capsule.status = STATUS_CERTIFIED
     else:
         capsule.status = STATUS_REFUTED
