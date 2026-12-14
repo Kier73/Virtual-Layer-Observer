@@ -1,0 +1,362 @@
+{
+  "ast_zero_float_audit": {
+    "files_scanned": 1,
+    "violation_count": 0,
+    "violations": []
+  },
+  "c11_validator_audit": {
+    "c11_shared_lib": "/tmp/vl-observer/frontier_webapi/libvlo_webapi_fsm.so",
+    "c11_source": "/tmp/vl-observer/frontier_webapi/vlo_webapi_fsm.c",
+    "fp_compute_count": 0,
+    "fsm_parity_drift": 0,
+    "fsm_transition_checks": 108,
+    "h1_parity_drift": 0,
+    "objdump_total_insns": 184,
+    "per_endpoint_parity": [
+      {
+        "c11_final_phase": "CERTIFIED",
+        "c11_final_q_state": 5,
+        "c11_h1_post_frustrated": 0,
+        "c11_h1_pre_frustrated": 1,
+        "c11_schema_digest_hex": "222e7e97ad28a8f3",
+        "endpoint": "huggingface_models_api",
+        "h1_parity_drift": 0,
+        "py_schema_digest_hex": "222e7e97ad28a8f3",
+        "schema_parity_drift": 0,
+        "trace_parity_drift": 0
+      },
+      {
+        "c11_final_phase": "CERTIFIED",
+        "c11_final_q_state": 5,
+        "c11_h1_post_frustrated": 0,
+        "c11_h1_pre_frustrated": 1,
+        "c11_schema_digest_hex": "30626f730c1ed5b8",
+        "endpoint": "wikipedia_sheaf_rest_api",
+        "h1_parity_drift": 0,
+        "py_schema_digest_hex": "30626f730c1ed5b8",
+        "schema_parity_drift": 0,
+        "trace_parity_drift": 0
+      },
+      {
+        "c11_final_phase": "CERTIFIED",
+        "c11_final_q_state": 5,
+        "c11_h1_post_frustrated": 0,
+        "c11_h1_pre_frustrated": 1,
+        "c11_schema_digest_hex": "9343209a5425d27b",
+        "endpoint": "github_cpython_api",
+        "h1_parity_drift": 0,
+        "py_schema_digest_hex": "9343209a5425d27b",
+        "schema_parity_drift": 0,
+        "trace_parity_drift": 0
+      }
+    ],
+    "schema_parity_drift": 0,
+    "total_parity_drift": 0,
+    "trace_parity_drift": 0
+  },
+  "capsule": {
+    "artifact_paths": {
+      "c11_shared_lib": "/tmp/vl-observer/frontier_webapi/libvlo_webapi_fsm.so",
+      "c11_source": "/tmp/vl-observer/frontier_webapi/vlo_webapi_fsm.c",
+      "observer_script": "/tmp/vl-observer/frontier_webapi/live_webapi_observer.py",
+      "receipt_json": "/tmp/vl-observer/frontier_webapi/frontier_webapi_receipt.json"
+    },
+    "ast_float_violations": 0,
+    "capsule_id": "cap_frontier_webapi_v1",
+    "compression_ratio_x1000": 3548,
+    "details": {
+      "fsm_transition_checks": 108,
+      "objdump_fp_compute_count": 0,
+      "objdump_total_insns": 184,
+      "total_probed_bytes": 14310
+    },
+    "fp_compute_count": 0,
+    "modality": "HTTP206_SURFACE",
+    "parity_lsb_drift": 0,
+    "remote_total_bytes": 9777,
+    "seed_bytes": 2755,
+    "status": "CERTIFIED",
+    "target_name": "live_internet_webapi_surfaces",
+    "tier": "TIER_2_EXACT_LAW"
+  },
+  "contains_float": false,
+  "date_utc": "2026-12-13",
+  "hypothesis": {
+    "cat0_width_ppm": 0,
+    "discovered_family": "MYHILL_NERODE_REST_PROTOCOL_QUOTIENT_AND_SHEAF_H1",
+    "hypothesis_id": "hyp_frontier_webapi_automaton_v1",
+    "mdl_bits_exact": 22040,
+    "modality": "HTTP206_SURFACE",
+    "parameters": {
+      "endpoints_verified": 3,
+      "original_state_count": 18,
+      "quotient_state_count": 6
+    },
+    "residual_surprise_ppm": 0,
+    "tier": "TIER_2_EXACT_LAW",
+    "trace_id": "trace_frontier_webapi_3x"
+  },
+  "live_endpoints": [
+    {
+      "body_sha256": "887b783d52a1127dd609bac5695e479247a85a7bfd1bd5a631313830fc55fc0b",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"595-4jdzvrUduh0GfnPCFn4AwtlB5FE\"",
+      "http_get_status": 200,
+      "http_head_status": 200,
+      "live_disambiguating_probe": {
+        "content_type_match": true,
+        "etag_match": true,
+        "header_bytes": 1312,
+        "http_status": 200,
+        "method": "HEAD",
+        "verified": true
+      },
+      "name": "huggingface_models_api",
+      "pareto_frontier_ids": [
+        "huggingface_models_api_live_head_etag"
+      ],
+      "schema_fingerprint": {
+        "byte_size": 1429,
+        "field_count": 32,
+        "key_hash_count": 11,
+        "max_nesting_depth": 4,
+        "schema_digest_hex": "222e7e97ad28a8f3",
+        "schema_digest_u64": 2463045236128524531,
+        "total_nodes": 70,
+        "type_hist_vector": [
+          3,
+          4,
+          51,
+          9,
+          0,
+          3,
+          0
+        ],
+        "unique_key_count": 11,
+        "value_type_histogram": {
+          "array": 4,
+          "bool": 3,
+          "int": 9,
+          "null": 0,
+          "object": 3,
+          "real": 0,
+          "string": 51
+        }
+      },
+      "selected_probe_ids": [
+        "huggingface_models_api_live_head_etag"
+      ],
+      "sheaf_h1_post_energy_ppm": 0,
+      "sheaf_h1_post_frustrated": 0,
+      "sheaf_h1_post_status": "RESOLVED",
+      "sheaf_h1_pre_energy_ppm": 439715,
+      "sheaf_h1_pre_frustrated": 1,
+      "sheaf_h1_pre_status": "OBSTRUCTED",
+      "trace_provenance_hash": "86849a29425cf11d377388aa999376bdbb7e384096e7edd85b7b09772072892a",
+      "url": "https://huggingface.co/api/models?limit=3"
+    },
+    {
+      "body_sha256": "a06096889f8a88380ce260e2fc5827bc60df416290b461ffe1735f6bbaf66b03",
+      "content_type": "application/json; charset=utf-8; profile=\"https://www.mediawiki.org/wiki/Specs/Summary/1.5.0\"",
+      "etag": "W/\"1382064717/22407b90-f35f-11f1-9dcb-1ab1f27b5326\"",
+      "http_get_status": 200,
+      "http_head_status": 200,
+      "live_disambiguating_probe": {
+        "content_type_match": true,
+        "etag_match": true,
+        "header_bytes": 1899,
+        "http_status": 200,
+        "method": "HEAD",
+        "verified": true
+      },
+      "name": "wikipedia_sheaf_rest_api",
+      "pareto_frontier_ids": [
+        "wikipedia_sheaf_rest_api_live_head_etag"
+      ],
+      "schema_fingerprint": {
+        "byte_size": 2352,
+        "field_count": 32,
+        "key_hash_count": 28,
+        "max_nesting_depth": 4,
+        "schema_digest_hex": "30626f730c1ed5b8",
+        "schema_digest_u64": 3486471601453454776,
+        "total_nodes": 33,
+        "type_hist_vector": [
+          6,
+          0,
+          25,
+          2,
+          0,
+          0,
+          0
+        ],
+        "unique_key_count": 28,
+        "value_type_histogram": {
+          "array": 0,
+          "bool": 0,
+          "int": 2,
+          "null": 0,
+          "object": 6,
+          "real": 0,
+          "string": 25
+        }
+      },
+      "selected_probe_ids": [
+        "wikipedia_sheaf_rest_api_live_head_etag"
+      ],
+      "sheaf_h1_post_energy_ppm": 0,
+      "sheaf_h1_post_frustrated": 0,
+      "sheaf_h1_post_status": "RESOLVED",
+      "sheaf_h1_pre_energy_ppm": 437500,
+      "sheaf_h1_pre_frustrated": 1,
+      "sheaf_h1_pre_status": "OBSTRUCTED",
+      "trace_provenance_hash": "94180bb0f50dbe7c19ce6c83b6fafcc728bbec9ec9e53623f0d59015fa32be51",
+      "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Sheaf_(mathematics)"
+    },
+    {
+      "body_sha256": "82c01ee6a0aa720a5e73a168460bf3be94c655649eececc1eb8c96d63bcecd1b",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"8c432fccef9c184d03c2f8c06dbbe7d2f7e5c820eee43f1a557e7ad0c3ad0e7a\"",
+      "http_get_status": 200,
+      "http_head_status": 200,
+      "live_disambiguating_probe": {
+        "content_type_match": true,
+        "etag_match": true,
+        "header_bytes": 1322,
+        "http_status": 200,
+        "method": "HEAD",
+        "verified": true
+      },
+      "name": "github_cpython_api",
+      "pareto_frontier_ids": [
+        "github_cpython_api_live_head_etag"
+      ],
+      "schema_fingerprint": {
+        "byte_size": 5996,
+        "field_count": 129,
+        "key_hash_count": 102,
+        "max_nesting_depth": 3,
+        "schema_digest_hex": "9343209a5425d27b",
+        "schema_digest_u64": 10611360994223837819,
+        "total_nodes": 130,
+        "type_hist_vector": [
+          5,
+          1,
+          92,
+          13,
+          0,
+          16,
+          3
+        ],
+        "unique_key_count": 102,
+        "value_type_histogram": {
+          "array": 1,
+          "bool": 16,
+          "int": 13,
+          "null": 3,
+          "object": 5,
+          "real": 0,
+          "string": 92
+        }
+      },
+      "selected_probe_ids": [
+        "github_cpython_api_live_head_etag"
+      ],
+      "sheaf_h1_post_energy_ppm": 0,
+      "sheaf_h1_post_frustrated": 0,
+      "sheaf_h1_post_status": "RESOLVED",
+      "sheaf_h1_pre_energy_ppm": 441594,
+      "sheaf_h1_pre_frustrated": 1,
+      "sheaf_h1_pre_status": "OBSTRUCTED",
+      "trace_provenance_hash": "10f7c30824076ff8a51ab359ec2f3db9841d51847d058df14900f75effc40bcd",
+      "url": "https://api.github.com/repos/python/cpython"
+    }
+  ],
+  "protocol_automaton_quotient": {
+    "event_names": [
+      "EVT_HTTP_DISCOVER",
+      "EVT_SCHEMA_FINGERPRINT",
+      "EVT_H1_CONFLICT_DETECTED",
+      "EVT_PARETO_REPROBE_OK",
+      "EVT_C11_PARITY_CERTIFY",
+      "EVT_RESET_POLL"
+    ],
+    "original_state_count": 18,
+    "phase_names": [
+      "INIT",
+      "DISCOVERED",
+      "SCHEMA_OBSERVED",
+      "H1_CONTESTED",
+      "PARETO_VERIFIED",
+      "CERTIFIED"
+    ],
+    "quotient_outputs": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5
+    },
+    "quotient_state_count": 6,
+    "quotient_transitions": {
+      "0": {
+        "0": 1,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "1": {
+        "0": 1,
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 0
+      },
+      "2": {
+        "0": 2,
+        "1": 2,
+        "2": 3,
+        "3": 2,
+        "4": 2,
+        "5": 1
+      },
+      "3": {
+        "0": 3,
+        "1": 3,
+        "2": 3,
+        "3": 4,
+        "4": 3,
+        "5": 1
+      },
+      "4": {
+        "0": 4,
+        "1": 4,
+        "2": 3,
+        "3": 4,
+        "4": 5,
+        "5": 1
+      },
+      "5": {
+        "0": 5,
+        "1": 5,
+        "2": 3,
+        "3": 5,
+        "4": 5,
+        "5": 1
+      }
+    },
+    "reduction_factor_x1000": 3000
+  },
+  "receipt_sha256": "7cd887a45a105382465e9474fe35480122b4aa5b8eafcce6f67a0c399398ee91",
+  "schema_version": "vlo-frontier-webapi-v1",
+  "sheaf_h1_summary": {
+    "all_obstructions_resolved": true,
+    "endpoints_tested": 3,
+    "total_frustrated_triangles_post": 0,
+    "total_frustrated_triangles_pre": 3
+  }
+}

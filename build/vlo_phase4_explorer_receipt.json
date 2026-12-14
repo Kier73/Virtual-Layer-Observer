@@ -1,0 +1,126 @@
+{
+  "all_passed": true,
+  "ast_zero_float_audit": {
+    "files_scanned": 21,
+    "violation_count": 0,
+    "violations": []
+  },
+  "c11_sheaf_h1_kernel": {
+    "c11_frustrated": 2,
+    "c11_shared_lib": "/tmp/vl-observer/build/libvlo_sheaf_h1_kernel.so",
+    "c11_source": "/tmp/vl-observer/build/vlo_sheaf_h1_kernel.c",
+    "c11_total_defect": 3000000,
+    "fp_compute_count": 0,
+    "objdump_total_insns": 109,
+    "parity_drift": 0,
+    "py_frustrated": 2,
+    "py_total_defect": 3000000,
+    "triangles_audited": 4
+  },
+  "contains_float": false,
+  "experiment_1_internet_navigation": {
+    "aggregate_compression_ratio": 5761779,
+    "aggregate_probe_fraction_ppm": 35,
+    "h1_obstructions_resolved": 3,
+    "models": [
+      {
+        "capsule_status": "CERTIFIED",
+        "contested_tensors": 3,
+        "h1_post_frustrated": 0,
+        "h1_pre_frustrated": 1,
+        "h1_status": "RESOLVED",
+        "model_type": "qwen3",
+        "pareto_probes_executed": 3,
+        "parity_lsb_drift": 0,
+        "probe_fraction_ppm": 27,
+        "probed_bytes_incl_h1": 40894,
+        "remote_total_bytes": 1503300328,
+        "repo_id": "Qwen/Qwen3-0.6B",
+        "seed_bytes": 186,
+        "total_params": 751632384
+      },
+      {
+        "capsule_status": "CERTIFIED",
+        "contested_tensors": 4,
+        "h1_post_frustrated": 0,
+        "h1_pre_frustrated": 1,
+        "h1_status": "RESOLVED",
+        "model_type": "llama",
+        "pareto_probes_executed": 4,
+        "parity_lsb_drift": 0,
+        "probe_fraction_ppm": 53,
+        "probed_bytes_incl_h1": 38638,
+        "remote_total_bytes": 723674912,
+        "repo_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "seed_bytes": 186,
+        "total_params": 361821120
+      },
+      {
+        "capsule_status": "CERTIFIED",
+        "contested_tensors": 1,
+        "h1_post_frustrated": 0,
+        "h1_pre_frustrated": 1,
+        "h1_status": "RESOLVED",
+        "model_type": "qwen2",
+        "pareto_probes_executed": 1,
+        "parity_lsb_drift": 0,
+        "probe_fraction_ppm": 36,
+        "probed_bytes_incl_h1": 36019,
+        "remote_total_bytes": 988097824,
+        "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "seed_bytes": 186,
+        "total_params": 494032768
+      }
+    ],
+    "models_discovered": 3,
+    "nav_modes_exercised": [
+      "INDEX_DISCOVERY",
+      "HEADER_VIRTUALIZATION",
+      "SURPRISE_GATED_SLICE",
+      "ETAG_DRIFT_GUARD",
+      "CROSS_MODEL_HOMOLOGY",
+      "SHANNON_WALL_ROUTING",
+      "SHEAF_H1_DISAMBIGUATION",
+      "ZERO_FLOAT_CERTIFICATION"
+    ],
+    "total_probed_bytes": 115551,
+    "total_remote_bytes": 3215073064,
+    "total_seed_bytes": 558
+  },
+  "experiment_2_signal8_regime_shift": {
+    "c11_fp_compute_count": 0,
+    "capsule_status": "CERTIFIED",
+    "detected_t": 33,
+    "detection_lag": 0,
+    "h1_post_frustrated": 0,
+    "h1_pre_frustrated": 1,
+    "parity_lsb_drift": 0,
+    "recovered_post_modes": [
+      {
+        "amplitude_q12": 4096,
+        "omega_mod8": 1,
+        "phi0_mod8": 3
+      },
+      {
+        "amplitude_q12": 2048,
+        "omega_mod8": 5,
+        "phi0_mod8": 2
+      }
+    ],
+    "true_shift_t": 33
+  },
+  "experiment_3_symbolic_refutation": {
+    "c11_fp_compute_count": 0,
+    "c11_pred_t_1e18": 2815164416,
+    "capsule_status": "CERTIFIED",
+    "h1_post_frustrated": 0,
+    "h1_pre_frustrated": 1,
+    "linear_prior_refuted_bit_err_at_x8": 2,
+    "pareto_selected_probe": [
+      "kempner_32_query_lift"
+    ],
+    "verify_1e6_bit_err": 0
+  },
+  "receipt_sha256": "11baad3e6d1e44a00cf564b29333a4ae0d562cb17adae3bd82ea6f6e810d2a99",
+  "schema": "VLO_PHASE_4_SHEAF_H1_EXPLORER_RECEIPT_V1"
+}

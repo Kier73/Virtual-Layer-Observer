@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Compiled native artifacts (regenerated from C11 sources)
+*.so
+*.dll
+*.dylib
+*.o
+*.obj
+*.lib
+*.exp
+*.pdb
+
+# Runtime sockets & temp files
+*.sock
+*.pid
+*.tmp
+.DS_Store
+Thumbs.db

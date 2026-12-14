@@ -1,0 +1,950 @@
+{
+  "byzantine_fault_injection": {
+    "fault_type": "STALE_CACHE_SCHEMA_AND_ETAG",
+    "faulted_agent_id": 0,
+    "faulted_observations": {
+      "gh_python_cpython": {
+        "agent_id": 0,
+        "byte_size": 5868,
+        "etag_hash_fnv1a64": 1496223866124983544,
+        "etag_raw": "W/\"stale-cache-agent0-gh_python_cpython\"",
+        "etag_sha256": "9ca6ee20a9d10cf6bd97dd28cf60498741d18ada7b0a91224ed2a591485aecae",
+        "is_byzantine_injected": true,
+        "key_count": 126,
+        "latency_ms": 961,
+        "schema_digest_fnv1a64": 15139753821298759886,
+        "status_code": 200,
+        "target_id": "gh_python_cpython",
+        "url": "https://api.github.com/repos/python/cpython"
+      },
+      "hf_qwen3_0_6b": {
+        "agent_id": 0,
+        "byte_size": 8952,
+        "etag_hash_fnv1a64": 4142337688369315883,
+        "etag_raw": "W/\"stale-cache-agent0-hf_qwen3_0_6b\"",
+        "etag_sha256": "36b9b7c85ac443cff5d8b59c56b19e230d59cc49d49724fdecaab0381e2a4214",
+        "is_byzantine_injected": true,
+        "key_count": 41,
+        "latency_ms": 621,
+        "schema_digest_fnv1a64": 7036318824187570199,
+        "status_code": 200,
+        "target_id": "hf_qwen3_0_6b",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+      },
+      "wiki_cech_cohomology": {
+        "agent_id": 0,
+        "byte_size": 2005,
+        "etag_hash_fnv1a64": 8644957088861601209,
+        "etag_raw": "W/\"stale-cache-agent0-wiki_cech_cohomology\"",
+        "etag_sha256": "e31d57c32039e33b4edae404d5f4ef2eb62db7eebc81f4aefb832999936bd796",
+        "is_byzantine_injected": true,
+        "key_count": 37,
+        "latency_ms": 413,
+        "schema_digest_fnv1a64": 12966968832846460132,
+        "status_code": 200,
+        "target_id": "wiki_cech_cohomology",
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+      }
+    },
+    "targets_faulted": [
+      "hf_qwen3_0_6b",
+      "wiki_cech_cohomology",
+      "gh_python_cpython"
+    ]
+  },
+  "c11_arbiter_after_resync": {
+    "c11_result": {
+      "byzantine_agents": [
+        -1,
+        -1,
+        -1
+      ],
+      "frustrated_count": 0,
+      "quorum_etag": [
+        3375504406612150044,
+        16622094682099088505,
+        18427958599791139128
+      ],
+      "quorum_schema": [
+        3893337811081242646,
+        16452214449674122469,
+        9636253284819802319
+      ],
+      "quorum_statuses": [
+        2,
+        2,
+        2
+      ],
+      "total_defect": 0,
+      "total_h1_energy": 0,
+      "triangle_defects": [
+        0,
+        0,
+        0
+      ]
+    },
+    "parity_drift": 0,
+    "python_result": {
+      "byzantine_agents": [
+        -1,
+        -1,
+        -1
+      ],
+      "frustrated_count": 0,
+      "quorum_etag": [
+        3375504406612150044,
+        16622094682099088505,
+        18427958599791139128
+      ],
+      "quorum_schema": [
+        3893337811081242646,
+        16452214449674122469,
+        9636253284819802319
+      ],
+      "quorum_statuses": [
+        2,
+        2,
+        2
+      ],
+      "total_defect": 0,
+      "total_h1_energy": 0,
+      "triangle_defects": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "c11_arbiter_before_resync": {
+    "c11_result": {
+      "byzantine_agents": [
+        0,
+        0,
+        0
+      ],
+      "frustrated_count": 3,
+      "quorum_etag": [
+        3375504406612150044,
+        16622094682099088505,
+        18427958599791139128
+      ],
+      "quorum_schema": [
+        3893337811081242646,
+        16452214449674122469,
+        9636253284819802319
+      ],
+      "quorum_statuses": [
+        1,
+        1,
+        1
+      ],
+      "total_defect": 6000000,
+      "total_h1_energy": 6000000,
+      "triangle_defects": [
+        2000000,
+        2000000,
+        2000000
+      ]
+    },
+    "parity_drift": 0,
+    "python_result": {
+      "byzantine_agents": [
+        0,
+        0,
+        0
+      ],
+      "frustrated_count": 3,
+      "quorum_etag": [
+        3375504406612150044,
+        16622094682099088505,
+        18427958599791139128
+      ],
+      "quorum_schema": [
+        3893337811081242646,
+        16452214449674122469,
+        9636253284819802319
+      ],
+      "quorum_statuses": [
+        1,
+        1,
+        1
+      ],
+      "total_defect": 6000000,
+      "total_h1_energy": 6000000,
+      "triangle_defects": [
+        2000000,
+        2000000,
+        2000000
+      ]
+    }
+  },
+  "certified_capsule": {
+    "artifact_paths": {
+      "c11_shared_lib": "/tmp/vl-observer/frontier_multiagent_web/libvlo_multiagent_quorum.so",
+      "c11_source": "/tmp/vl-observer/frontier_multiagent_web/vlo_multiagent_quorum.c",
+      "python_orchestrator": "/tmp/vl-observer/frontier_multiagent_web/multiagent_web_quorum.py",
+      "receipt_json": "/tmp/vl-observer/frontier_multiagent_web/frontier_multiagent_web_receipt.json"
+    },
+    "ast_float_violations": 0,
+    "capsule_id": "vlo_frontier_multiagent_web_quorum_v1",
+    "compression_ratio_x1000": 5521,
+    "details": {
+      "frustrated_triangles_after": 0,
+      "frustrated_triangles_before": 3,
+      "h1_energy_after_ppm": 0,
+      "h1_energy_before_ppm": 6000000,
+      "live_targets": 3,
+      "objdump_fp_compute_count": 0,
+      "objdump_total_insns": 286,
+      "observer_agents": 3
+    },
+    "fp_compute_count": 0,
+    "modality": "HTTP206_SURFACE",
+    "parity_lsb_drift": 0,
+    "remote_total_bytes": 17209,
+    "seed_bytes": 3117,
+    "status": "CERTIFIED",
+    "target_name": "multiagent_3target_byzantine_quorum",
+    "tier": "TIER_1_STRUCTURED_SPINE"
+  },
+  "date_utc": "2026-12-13",
+  "elapsed_total_ms": 2872,
+  "live_observations_initial": {
+    "gh_python_cpython": [
+      {
+        "agent_id": 0,
+        "byte_size": 5996,
+        "etag_hash_fnv1a64": 18427958599791139128,
+        "etag_raw": "W/\"17566d442eec47301ad26b3b8d85958c57216ad15e5a4ccd0651b767baedb22c\"",
+        "etag_sha256": "b6b0a7a6a715d31ca19a50d41fbb9dc7b2e115b1fe9b14a213597354f33ec918",
+        "is_byzantine_injected": false,
+        "key_count": 129,
+        "latency_ms": 961,
+        "schema_digest_fnv1a64": 9636253284819802319,
+        "status_code": 200,
+        "target_id": "gh_python_cpython",
+        "url": "https://api.github.com/repos/python/cpython"
+      },
+      {
+        "agent_id": 1,
+        "byte_size": 5996,
+        "etag_hash_fnv1a64": 18427958599791139128,
+        "etag_raw": "W/\"17566d442eec47301ad26b3b8d85958c57216ad15e5a4ccd0651b767baedb22c\"",
+        "etag_sha256": "b6b0a7a6a715d31ca19a50d41fbb9dc7b2e115b1fe9b14a213597354f33ec918",
+        "is_byzantine_injected": false,
+        "key_count": 129,
+        "latency_ms": 948,
+        "schema_digest_fnv1a64": 9636253284819802319,
+        "status_code": 200,
+        "target_id": "gh_python_cpython",
+        "url": "https://api.github.com/repos/python/cpython"
+      },
+      {
+        "agent_id": 2,
+        "byte_size": 5996,
+        "etag_hash_fnv1a64": 18427958599791139128,
+        "etag_raw": "W/\"17566d442eec47301ad26b3b8d85958c57216ad15e5a4ccd0651b767baedb22c\"",
+        "etag_sha256": "b6b0a7a6a715d31ca19a50d41fbb9dc7b2e115b1fe9b14a213597354f33ec918",
+        "is_byzantine_injected": false,
+        "key_count": 129,
+        "latency_ms": 945,
+        "schema_digest_fnv1a64": 9636253284819802319,
+        "status_code": 200,
+        "target_id": "gh_python_cpython",
+        "url": "https://api.github.com/repos/python/cpython"
+      }
+    ],
+    "hf_qwen3_0_6b": [
+      {
+        "agent_id": 0,
+        "byte_size": 9080,
+        "etag_hash_fnv1a64": 3375504406612150044,
+        "etag_raw": "W/\"2378-KWzNEmnTYI8ksS5Rabm7prSqmEs\"",
+        "etag_sha256": "3b193fafbe8df3f73db7a3931cc197ff23953e1d3e0c070a76c747d816713ec9",
+        "is_byzantine_injected": false,
+        "key_count": 44,
+        "latency_ms": 621,
+        "schema_digest_fnv1a64": 3893337811081242646,
+        "status_code": 200,
+        "target_id": "hf_qwen3_0_6b",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+      },
+      {
+        "agent_id": 1,
+        "byte_size": 9080,
+        "etag_hash_fnv1a64": 3375504406612150044,
+        "etag_raw": "W/\"2378-KWzNEmnTYI8ksS5Rabm7prSqmEs\"",
+        "etag_sha256": "3b193fafbe8df3f73db7a3931cc197ff23953e1d3e0c070a76c747d816713ec9",
+        "is_byzantine_injected": false,
+        "key_count": 44,
+        "latency_ms": 621,
+        "schema_digest_fnv1a64": 3893337811081242646,
+        "status_code": 200,
+        "target_id": "hf_qwen3_0_6b",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+      },
+      {
+        "agent_id": 2,
+        "byte_size": 9080,
+        "etag_hash_fnv1a64": 3375504406612150044,
+        "etag_raw": "W/\"2378-KWzNEmnTYI8ksS5Rabm7prSqmEs\"",
+        "etag_sha256": "3b193fafbe8df3f73db7a3931cc197ff23953e1d3e0c070a76c747d816713ec9",
+        "is_byzantine_injected": false,
+        "key_count": 44,
+        "latency_ms": 451,
+        "schema_digest_fnv1a64": 3893337811081242646,
+        "status_code": 200,
+        "target_id": "hf_qwen3_0_6b",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+      }
+    ],
+    "wiki_cech_cohomology": [
+      {
+        "agent_id": 0,
+        "byte_size": 2133,
+        "etag_hash_fnv1a64": 16622094682099088505,
+        "etag_raw": "W/\"1314439779/a3831870-f72e-11f1-95f1-db81815b8526\"",
+        "etag_sha256": "2d1fc78af5801db914b50c77dd1d2227e5d56afcb26f9940e1bbcf6aec3da66e",
+        "is_byzantine_injected": false,
+        "key_count": 40,
+        "latency_ms": 413,
+        "schema_digest_fnv1a64": 16452214449674122469,
+        "status_code": 200,
+        "target_id": "wiki_cech_cohomology",
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+      },
+      {
+        "agent_id": 1,
+        "byte_size": 2133,
+        "etag_hash_fnv1a64": 16622094682099088505,
+        "etag_raw": "W/\"1314439779/a3831870-f72e-11f1-95f1-db81815b8526\"",
+        "etag_sha256": "2d1fc78af5801db914b50c77dd1d2227e5d56afcb26f9940e1bbcf6aec3da66e",
+        "is_byzantine_injected": false,
+        "key_count": 40,
+        "latency_ms": 373,
+        "schema_digest_fnv1a64": 16452214449674122469,
+        "status_code": 200,
+        "target_id": "wiki_cech_cohomology",
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+      },
+      {
+        "agent_id": 2,
+        "byte_size": 2133,
+        "etag_hash_fnv1a64": 16622094682099088505,
+        "etag_raw": "W/\"1314439779/a3831870-f72e-11f1-95f1-db81815b8526\"",
+        "etag_sha256": "2d1fc78af5801db914b50c77dd1d2227e5d56afcb26f9940e1bbcf6aec3da66e",
+        "is_byzantine_injected": false,
+        "key_count": 40,
+        "latency_ms": 370,
+        "schema_digest_fnv1a64": 16452214449674122469,
+        "status_code": 200,
+        "target_id": "wiki_cech_cohomology",
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+      }
+    ]
+  },
+  "live_resync_probes": [
+    {
+      "agent_id": 0,
+      "get_bytes": 2133,
+      "get_latency_ms": 204,
+      "get_status_code": 200,
+      "head_etag_mismatch_confirmed": true,
+      "head_header_bytes": 2274,
+      "head_latency_ms": 214,
+      "head_status_code": 200,
+      "probe_id": "resync_agent0_wiki_cech_cohomology",
+      "resynced_etag_hash_fnv1a64": 16622094682099088505,
+      "resynced_schema_digest_fnv1a64": 16452214449674122469,
+      "stale_etag_hash_fnv1a64": 8644957088861601209,
+      "stale_schema_digest_fnv1a64": 12966968832846460132,
+      "target_id": "wiki_cech_cohomology",
+      "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+    },
+    {
+      "agent_id": 0,
+      "get_bytes": 5996,
+      "get_latency_ms": 228,
+      "get_status_code": 200,
+      "head_etag_mismatch_confirmed": true,
+      "head_header_bytes": 1334,
+      "head_latency_ms": 384,
+      "head_status_code": 200,
+      "probe_id": "resync_agent0_gh_python_cpython",
+      "resynced_etag_hash_fnv1a64": 18427958599791139128,
+      "resynced_schema_digest_fnv1a64": 9636253284819802319,
+      "stale_etag_hash_fnv1a64": 1496223866124983544,
+      "stale_schema_digest_fnv1a64": 15139753821298759886,
+      "target_id": "gh_python_cpython",
+      "url": "https://api.github.com/repos/python/cpython"
+    },
+    {
+      "agent_id": 0,
+      "get_bytes": 9080,
+      "get_latency_ms": 446,
+      "get_status_code": 200,
+      "head_etag_mismatch_confirmed": true,
+      "head_header_bytes": 1018,
+      "head_latency_ms": 359,
+      "head_status_code": 200,
+      "probe_id": "resync_agent0_hf_qwen3_0_6b",
+      "resynced_etag_hash_fnv1a64": 3375504406612150044,
+      "resynced_schema_digest_fnv1a64": 3893337811081242646,
+      "stale_etag_hash_fnv1a64": 4142337688369315883,
+      "stale_schema_digest_fnv1a64": 7036318824187570199,
+      "target_id": "hf_qwen3_0_6b",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+    }
+  ],
+  "live_targets": [
+    {
+      "target_id": "hf_qwen3_0_6b",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+    },
+    {
+      "target_id": "wiki_cech_cohomology",
+      "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+    },
+    {
+      "target_id": "gh_python_cpython",
+      "url": "https://api.github.com/repos/python/cpython"
+    }
+  ],
+  "observation_traces": [
+    {
+      "metadata": {
+        "http_status_all_200": true,
+        "observer_count": 3
+      },
+      "modality": "HTTP206_SURFACE",
+      "packet_count": 3,
+      "packets": [
+        {
+          "byte_range": [
+            0,
+            9080
+          ],
+          "etag_sha256": "3b193fafbe8df3f73db7a3931cc197ff23953e1d3e0c070a76c747d816713ec9",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 0,
+          "packet_id": 0,
+          "payload": {
+            "byte_size": 9080,
+            "etag_hash_fnv1a64": 3375504406612150044,
+            "key_count": 44,
+            "schema_digest_fnv1a64": 3893337811081242646,
+            "status_code": 200
+          },
+          "source_uri": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+        },
+        {
+          "byte_range": [
+            0,
+            9080
+          ],
+          "etag_sha256": "3b193fafbe8df3f73db7a3931cc197ff23953e1d3e0c070a76c747d816713ec9",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 1,
+          "packet_id": 1,
+          "payload": {
+            "byte_size": 9080,
+            "etag_hash_fnv1a64": 3375504406612150044,
+            "key_count": 44,
+            "schema_digest_fnv1a64": 3893337811081242646,
+            "status_code": 200
+          },
+          "source_uri": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+        },
+        {
+          "byte_range": [
+            0,
+            9080
+          ],
+          "etag_sha256": "3b193fafbe8df3f73db7a3931cc197ff23953e1d3e0c070a76c747d816713ec9",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 2,
+          "packet_id": 2,
+          "payload": {
+            "byte_size": 9080,
+            "etag_hash_fnv1a64": 3375504406612150044,
+            "key_count": 44,
+            "schema_digest_fnv1a64": 3893337811081242646,
+            "status_code": 200
+          },
+          "source_uri": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B"
+        }
+      ],
+      "probe_fraction_ppm": 3000000,
+      "probed_bytes": 27240,
+      "provenance_hash": "f05e93da233d13175d643dd337520c050d16886dd0c835c17c01ed58a1de6fa9",
+      "remote_total_bytes": 9080,
+      "source_uri": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B",
+      "target_name": "hf_qwen3_0_6b",
+      "trace_id": "trace_multiagent_hf_qwen3_0_6b"
+    },
+    {
+      "metadata": {
+        "http_status_all_200": true,
+        "observer_count": 3
+      },
+      "modality": "HTTP206_SURFACE",
+      "packet_count": 3,
+      "packets": [
+        {
+          "byte_range": [
+            0,
+            2133
+          ],
+          "etag_sha256": "2d1fc78af5801db914b50c77dd1d2227e5d56afcb26f9940e1bbcf6aec3da66e",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 0,
+          "packet_id": 0,
+          "payload": {
+            "byte_size": 2133,
+            "etag_hash_fnv1a64": 16622094682099088505,
+            "key_count": 40,
+            "schema_digest_fnv1a64": 16452214449674122469,
+            "status_code": 200
+          },
+          "source_uri": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+        },
+        {
+          "byte_range": [
+            0,
+            2133
+          ],
+          "etag_sha256": "2d1fc78af5801db914b50c77dd1d2227e5d56afcb26f9940e1bbcf6aec3da66e",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 1,
+          "packet_id": 1,
+          "payload": {
+            "byte_size": 2133,
+            "etag_hash_fnv1a64": 16622094682099088505,
+            "key_count": 40,
+            "schema_digest_fnv1a64": 16452214449674122469,
+            "status_code": 200
+          },
+          "source_uri": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+        },
+        {
+          "byte_range": [
+            0,
+            2133
+          ],
+          "etag_sha256": "2d1fc78af5801db914b50c77dd1d2227e5d56afcb26f9940e1bbcf6aec3da66e",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 2,
+          "packet_id": 2,
+          "payload": {
+            "byte_size": 2133,
+            "etag_hash_fnv1a64": 16622094682099088505,
+            "key_count": 40,
+            "schema_digest_fnv1a64": 16452214449674122469,
+            "status_code": 200
+          },
+          "source_uri": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology"
+        }
+      ],
+      "probe_fraction_ppm": 3000000,
+      "probed_bytes": 6399,
+      "provenance_hash": "af1ff215f538fb19468a18c8da4ffc9426da3dfd38d020d856df30524e817c6e",
+      "remote_total_bytes": 2133,
+      "source_uri": "https://en.wikipedia.org/api/rest_v1/page/summary/Cech_cohomology",
+      "target_name": "wiki_cech_cohomology",
+      "trace_id": "trace_multiagent_wiki_cech_cohomology"
+    },
+    {
+      "metadata": {
+        "http_status_all_200": true,
+        "observer_count": 3
+      },
+      "modality": "HTTP206_SURFACE",
+      "packet_count": 3,
+      "packets": [
+        {
+          "byte_range": [
+            0,
+            5996
+          ],
+          "etag_sha256": "b6b0a7a6a715d31ca19a50d41fbb9dc7b2e115b1fe9b14a213597354f33ec918",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 0,
+          "packet_id": 0,
+          "payload": {
+            "byte_size": 5996,
+            "etag_hash_fnv1a64": 18427958599791139128,
+            "key_count": 129,
+            "schema_digest_fnv1a64": 9636253284819802319,
+            "status_code": 200
+          },
+          "source_uri": "https://api.github.com/repos/python/cpython"
+        },
+        {
+          "byte_range": [
+            0,
+            5996
+          ],
+          "etag_sha256": "b6b0a7a6a715d31ca19a50d41fbb9dc7b2e115b1fe9b14a213597354f33ec918",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 1,
+          "packet_id": 1,
+          "payload": {
+            "byte_size": 5996,
+            "etag_hash_fnv1a64": 18427958599791139128,
+            "key_count": 129,
+            "schema_digest_fnv1a64": 9636253284819802319,
+            "status_code": 200
+          },
+          "source_uri": "https://api.github.com/repos/python/cpython"
+        },
+        {
+          "byte_range": [
+            0,
+            5996
+          ],
+          "etag_sha256": "b6b0a7a6a715d31ca19a50d41fbb9dc7b2e115b1fe9b14a213597354f33ec918",
+          "modality": "HTTP206_SURFACE",
+          "observer_frame_id": 2,
+          "packet_id": 2,
+          "payload": {
+            "byte_size": 5996,
+            "etag_hash_fnv1a64": 18427958599791139128,
+            "key_count": 129,
+            "schema_digest_fnv1a64": 9636253284819802319,
+            "status_code": 200
+          },
+          "source_uri": "https://api.github.com/repos/python/cpython"
+        }
+      ],
+      "probe_fraction_ppm": 3000000,
+      "probed_bytes": 17988,
+      "provenance_hash": "0de9f44a9f5f36a416f2b8cbe9bf77387a1f30e7b87e368b4b5af0f9dd8d73de",
+      "remote_total_bytes": 5996,
+      "source_uri": "https://api.github.com/repos/python/cpython",
+      "target_name": "gh_python_cpython",
+      "trace_id": "trace_multiagent_gh_python_cpython"
+    }
+  ],
+  "observer_agents": 3,
+  "pareto_disambiguation_plan": {
+    "expected_total_h1_drop_ppm": 6000000,
+    "pareto_frontier_ids": [
+      "resync_agent0_wiki_cech_cohomology"
+    ],
+    "per_target_pareto": {
+      "gh_python_cpython": {
+        "expected_total_h1_drop_ppm": 2000000,
+        "pareto_frontier_ids": [
+          "resync_agent0_gh_python_cpython",
+          "probe_honest_agent1_gh_python_cpython"
+        ],
+        "selected_probe_ids": [
+          "resync_agent0_gh_python_cpython"
+        ],
+        "selected_probes": [
+          {
+            "agent_id": 0,
+            "cost_bytes": 6508,
+            "expected_h1_drop_ppm": 2000000,
+            "probe_id": "resync_agent0_gh_python_cpython",
+            "strategy": "HEAD_ETAG_CHECK_THEN_GET_RESYNC",
+            "target_id": "gh_python_cpython"
+          }
+        ],
+        "total_cost_bytes": 6508
+      },
+      "hf_qwen3_0_6b": {
+        "expected_total_h1_drop_ppm": 2000000,
+        "pareto_frontier_ids": [
+          "resync_agent0_hf_qwen3_0_6b",
+          "probe_honest_agent1_hf_qwen3_0_6b"
+        ],
+        "selected_probe_ids": [
+          "resync_agent0_hf_qwen3_0_6b"
+        ],
+        "selected_probes": [
+          {
+            "agent_id": 0,
+            "cost_bytes": 9592,
+            "expected_h1_drop_ppm": 2000000,
+            "probe_id": "resync_agent0_hf_qwen3_0_6b",
+            "strategy": "HEAD_ETAG_CHECK_THEN_GET_RESYNC",
+            "target_id": "hf_qwen3_0_6b"
+          }
+        ],
+        "total_cost_bytes": 9592
+      },
+      "wiki_cech_cohomology": {
+        "expected_total_h1_drop_ppm": 2000000,
+        "pareto_frontier_ids": [
+          "resync_agent0_wiki_cech_cohomology",
+          "probe_honest_agent1_wiki_cech_cohomology"
+        ],
+        "selected_probe_ids": [
+          "resync_agent0_wiki_cech_cohomology"
+        ],
+        "selected_probes": [
+          {
+            "agent_id": 0,
+            "cost_bytes": 2645,
+            "expected_h1_drop_ppm": 2000000,
+            "probe_id": "resync_agent0_wiki_cech_cohomology",
+            "strategy": "HEAD_ETAG_CHECK_THEN_GET_RESYNC",
+            "target_id": "wiki_cech_cohomology"
+          }
+        ],
+        "total_cost_bytes": 2645
+      }
+    },
+    "selected_probe_ids": [
+      "resync_agent0_wiki_cech_cohomology",
+      "resync_agent0_gh_python_cpython",
+      "resync_agent0_hf_qwen3_0_6b"
+    ],
+    "selected_probes": [
+      {
+        "agent_id": 0,
+        "cost_bytes": 2645,
+        "expected_h1_drop_ppm": 2000000,
+        "probe_id": "resync_agent0_wiki_cech_cohomology",
+        "strategy": "HEAD_ETAG_CHECK_THEN_GET_RESYNC",
+        "target_id": "wiki_cech_cohomology"
+      },
+      {
+        "agent_id": 0,
+        "cost_bytes": 6508,
+        "expected_h1_drop_ppm": 2000000,
+        "probe_id": "resync_agent0_gh_python_cpython",
+        "strategy": "HEAD_ETAG_CHECK_THEN_GET_RESYNC",
+        "target_id": "gh_python_cpython"
+      },
+      {
+        "agent_id": 0,
+        "cost_bytes": 9592,
+        "expected_h1_drop_ppm": 2000000,
+        "probe_id": "resync_agent0_hf_qwen3_0_6b",
+        "strategy": "HEAD_ETAG_CHECK_THEN_GET_RESYNC",
+        "target_id": "hf_qwen3_0_6b"
+      }
+    ],
+    "total_cost_bytes": 18745
+  },
+  "receipt_sha256": "a3a2a2bf7ab59890e7abc98b04e3153859dd5b5a58e7b88baaf67d8674ce2774",
+  "schema_version": "vlo.frontier_multiagent_web.v1",
+  "sheaf_h1_after_resync": {
+    "per_target": [
+      {
+        "details": {
+          "triangle_defects": [
+            {
+              "defect": 0,
+              "u": 0,
+              "v": 1,
+              "w": 2
+            }
+          ]
+        },
+        "edge_count": 3,
+        "frustrated_triangles": 0,
+        "max_edge_discrepancy_ppm": 0,
+        "observer_count": 3,
+        "obstruction_id": "h1_after_resync_hf_qwen3_0_6b",
+        "status": "RESOLVED",
+        "target_name": "hf_qwen3_0_6b",
+        "total_h1_energy_ppm": 0,
+        "triangle_count": 1
+      },
+      {
+        "details": {
+          "triangle_defects": [
+            {
+              "defect": 0,
+              "u": 0,
+              "v": 1,
+              "w": 2
+            }
+          ]
+        },
+        "edge_count": 3,
+        "frustrated_triangles": 0,
+        "max_edge_discrepancy_ppm": 0,
+        "observer_count": 3,
+        "obstruction_id": "h1_after_resync_wiki_cech_cohomology",
+        "status": "RESOLVED",
+        "target_name": "wiki_cech_cohomology",
+        "total_h1_energy_ppm": 0,
+        "triangle_count": 1
+      },
+      {
+        "details": {
+          "triangle_defects": [
+            {
+              "defect": 0,
+              "u": 0,
+              "v": 1,
+              "w": 2
+            }
+          ]
+        },
+        "edge_count": 3,
+        "frustrated_triangles": 0,
+        "max_edge_discrepancy_ppm": 0,
+        "observer_count": 3,
+        "obstruction_id": "h1_after_resync_gh_python_cpython",
+        "status": "RESOLVED",
+        "target_name": "gh_python_cpython",
+        "total_h1_energy_ppm": 0,
+        "triangle_count": 1
+      }
+    ],
+    "phase": "after_resync",
+    "status": "RESOLVED",
+    "total_frustrated_triangles": 0,
+    "total_h1_energy_ppm": 0,
+    "unified_complex": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 0,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          },
+          {
+            "defect": 0,
+            "u": 3,
+            "v": 4,
+            "w": 5
+          },
+          {
+            "defect": 0,
+            "u": 6,
+            "v": 7,
+            "w": 8
+          }
+        ]
+      },
+      "edge_count": 9,
+      "frustrated_triangles": 0,
+      "max_edge_discrepancy_ppm": 0,
+      "observer_count": 9,
+      "obstruction_id": "h1_after_resync_unified_3target_complex",
+      "status": "RESOLVED",
+      "target_name": "multiagent_3target_web_complex",
+      "total_h1_energy_ppm": 0,
+      "triangle_count": 3
+    }
+  },
+  "sheaf_h1_before_resync": {
+    "per_target": [
+      {
+        "details": {
+          "triangle_defects": [
+            {
+              "defect": 2000000,
+              "u": 0,
+              "v": 1,
+              "w": 2
+            }
+          ]
+        },
+        "edge_count": 3,
+        "frustrated_triangles": 1,
+        "max_edge_discrepancy_ppm": 1000000,
+        "observer_count": 3,
+        "obstruction_id": "h1_before_resync_hf_qwen3_0_6b",
+        "status": "OBSTRUCTED",
+        "target_name": "hf_qwen3_0_6b",
+        "total_h1_energy_ppm": 2000000,
+        "triangle_count": 1
+      },
+      {
+        "details": {
+          "triangle_defects": [
+            {
+              "defect": 2000000,
+              "u": 0,
+              "v": 1,
+              "w": 2
+            }
+          ]
+        },
+        "edge_count": 3,
+        "frustrated_triangles": 1,
+        "max_edge_discrepancy_ppm": 1000000,
+        "observer_count": 3,
+        "obstruction_id": "h1_before_resync_wiki_cech_cohomology",
+        "status": "OBSTRUCTED",
+        "target_name": "wiki_cech_cohomology",
+        "total_h1_energy_ppm": 2000000,
+        "triangle_count": 1
+      },
+      {
+        "details": {
+          "triangle_defects": [
+            {
+              "defect": 2000000,
+              "u": 0,
+              "v": 1,
+              "w": 2
+            }
+          ]
+        },
+        "edge_count": 3,
+        "frustrated_triangles": 1,
+        "max_edge_discrepancy_ppm": 1000000,
+        "observer_count": 3,
+        "obstruction_id": "h1_before_resync_gh_python_cpython",
+        "status": "OBSTRUCTED",
+        "target_name": "gh_python_cpython",
+        "total_h1_energy_ppm": 2000000,
+        "triangle_count": 1
+      }
+    ],
+    "phase": "before_resync",
+    "status": "OBSTRUCTED",
+    "total_frustrated_triangles": 3,
+    "total_h1_energy_ppm": 6000000,
+    "unified_complex": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 2000000,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          },
+          {
+            "defect": 2000000,
+            "u": 3,
+            "v": 4,
+            "w": 5
+          },
+          {
+            "defect": 2000000,
+            "u": 6,
+            "v": 7,
+            "w": 8
+          }
+        ]
+      },
+      "edge_count": 9,
+      "frustrated_triangles": 3,
+      "max_edge_discrepancy_ppm": 1000000,
+      "observer_count": 9,
+      "obstruction_id": "h1_before_resync_unified_3target_complex",
+      "status": "OBSTRUCTED",
+      "target_name": "multiagent_3target_web_complex",
+      "total_h1_energy_ppm": 6000000,
+      "triangle_count": 3
+    }
+  },
+  "zero_float_purity_audit": {
+    "c11_fp_compute_count": 0,
+    "c11_objdump_total_insns": 286,
+    "c11_parity_drift_total": 0,
+    "contains_float": false,
+    "python_ast_files_scanned": 1,
+    "python_ast_violation_count": 0
+  }
+}

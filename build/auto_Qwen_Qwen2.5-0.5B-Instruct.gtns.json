@@ -1,0 +1,137 @@
+{
+  "entries": [
+    {
+      "abs_end": 300289823,
+      "abs_start": 300289312,
+      "assigned_tier": "TIER_1_STRUCTURED_SPINE",
+      "chunk_sha256": "56d74457fa225446ea8bfc26e18d577a86250f5698855a2759b08c97934b4298",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 16955,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 764843,
+        "unique_exp_count": 15,
+        "unique_hi_byte_ppm": 54687,
+        "unique_u16_ppm": 945312
+      },
+      "shape": [
+        896
+      ],
+      "tensor_bytes": 1792,
+      "tensor_name": "model.layers.0.self_attn.q_proj.bias"
+    },
+    {
+      "abs_end": 298454303,
+      "abs_start": 298454048,
+      "assigned_tier": "TIER_1_STRUCTURED_SPINE",
+      "chunk_sha256": "f636bb912548a6c9beb7ed5eb1c0e8d2567a9cc012df905f9e0195462d4098fa",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 18728,
+        "sample_count": 128,
+        "shannon_wall_score_ppm": 772656,
+        "unique_exp_count": 14,
+        "unique_hi_byte_ppm": 109375,
+        "unique_u16_ppm": 976562
+      },
+      "shape": [
+        128
+      ],
+      "tensor_bytes": 256,
+      "tensor_name": "model.layers.0.self_attn.k_proj.bias"
+    },
+    {
+      "abs_end": 301896991,
+      "abs_start": 301896736,
+      "assigned_tier": "TIER_1_STRUCTURED_SPINE",
+      "chunk_sha256": "c3fbc78e7b21c1713bbfc2aff9a08b9cd08a1bd515689602e5ecdaadab4b38b6",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 14802,
+        "sample_count": 128,
+        "shannon_wall_score_ppm": 698437,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 78125,
+        "unique_u16_ppm": 953125
+      },
+      "shape": [
+        128
+      ],
+      "tensor_bytes": 256,
+      "tensor_name": "model.layers.0.self_attn.v_proj.bias"
+    },
+    {
+      "abs_end": 298684191,
+      "abs_start": 298683680,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "fc1ea48a98d0caf7fb3bdbb4d50f6cbe0793a1df74ecf127abed09253a0d5ea9",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15387,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 640624,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 42968,
+        "unique_u16_ppm": 851562
+      },
+      "shape": [
+        896,
+        896
+      ],
+      "tensor_bytes": 1605632,
+      "tensor_name": "model.layers.0.self_attn.o_proj.weight"
+    },
+    {
+      "abs_end": 281020191,
+      "abs_start": 281019680,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "780a723ba14459a03b2e72508debd6d4551d6ca13da75534c0f456de84c680de",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15764,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 680468,
+        "unique_exp_count": 12,
+        "unique_hi_byte_ppm": 50781,
+        "unique_u16_ppm": 890625
+      },
+      "shape": [
+        4864,
+        896
+      ],
+      "tensor_bytes": 8716288,
+      "tensor_name": "model.layers.0.mlp.gate_proj.weight"
+    },
+    {
+      "abs_end": 272303903,
+      "abs_start": 272303392,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "008c3414671546806d3334cbfc81ad6df09f4d89b273f45bcaef9efd5cd192c3",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15928,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 648437,
+        "unique_exp_count": 10,
+        "unique_hi_byte_ppm": 39062,
+        "unique_u16_ppm": 906250
+      },
+      "shape": [
+        896,
+        4864
+      ],
+      "tensor_bytes": 8716288,
+      "tensor_name": "model.layers.0.mlp.down_proj.weight"
+    }
+  ],
+  "etag_sha256": "e9a216328b487d5e",
+  "format": "GTN_V2_2_HYBRID_AUTO_OBSERVED",
+  "remote_total_bytes": 988097824,
+  "seed_binary_bytes": 186,
+  "source_uri": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/model.safetensors",
+  "target_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tensor_count_total": 290,
+  "tier0_oracle_count": 3,
+  "tier1_spine_count": 3,
+  "total_params": 494032768
+}

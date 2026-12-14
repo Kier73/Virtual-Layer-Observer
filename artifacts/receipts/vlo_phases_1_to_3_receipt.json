@@ -1,0 +1,361 @@
+{
+  "all_certified": true,
+  "ast_zero_float_audit": {
+    "files_scanned": 17,
+    "violation_count": 0,
+    "violations": []
+  },
+  "auxiliary_proofs": {
+    "myhill_nerode_quotient": {
+      "original_state_count": 6,
+      "quotient_state_count": 3
+    },
+    "partition_matroid_budget_used": 2048,
+    "partition_matroid_selected_ids": [
+      6,
+      1,
+      2,
+      5
+    ],
+    "semantic_genomic_buckets": [
+      5,
+      17,
+      4,
+      6
+    ]
+  },
+  "capsules": [
+    {
+      "artifact_paths": {
+        "gtns_binary": "/tmp/vl-observer/build/auto_Qwen_Qwen3-0.6B.gtns",
+        "gtns_manifest": "/tmp/vl-observer/build/auto_Qwen_Qwen3-0.6B.gtns.json"
+      },
+      "ast_float_violations": 0,
+      "capsule_id": "cap_gtn_Qwen_Qwen3-0.6B",
+      "compression_ratio_x1000": 6369916644,
+      "details": {
+        "expected_live_slices": 2,
+        "integer_dot_checksums": [
+          -162,
+          -136
+        ],
+        "probe_fraction_ppm": 26,
+        "probed_bytes": 40382,
+        "verified_live_http206_slices": 2
+      },
+      "fp_compute_count": 0,
+      "modality": "HTTP206_SURFACE",
+      "parity_lsb_drift": 0,
+      "remote_total_bytes": 1503300328,
+      "seed_bytes": 236,
+      "status": "CERTIFIED",
+      "target_name": "Qwen/Qwen3-0.6B",
+      "tier": "TIER_1_STRUCTURED_SPINE"
+    },
+    {
+      "artifact_paths": {
+        "c11_shared_lib": "/tmp/vl-observer/build/libvlo_signal8_optical_acoustic_3mode.so",
+        "c11_source": "/tmp/vl-observer/build/vlo_signal8_optical_acoustic_3mode.c",
+        "crn_json": "/tmp/vl-observer/build/vlo_signal8_optical_acoustic_3mode_crn.json",
+        "verilog_rtl": "/tmp/vl-observer/build/vlo_signal8_optical_acoustic_3mode.v"
+      },
+      "ast_float_violations": 0,
+      "capsule_id": "cap_signal8_optical_acoustic_3mode",
+      "compression_ratio_x1000": 1254,
+      "details": {
+        "c11_samples_verified": 128,
+        "k3_cocycle_defects": 0,
+        "num_modes_compiled": 3,
+        "objdump_fp_compute_count": 0,
+        "objdump_total_insns": 105,
+        "reframing_mismatches": 0
+      },
+      "fp_compute_count": 0,
+      "modality": "SIGNAL8_WAVELENGTH",
+      "parity_lsb_drift": 0,
+      "remote_total_bytes": 1024,
+      "seed_bytes": 816,
+      "status": "CERTIFIED",
+      "target_name": "optical_acoustic_3mode",
+      "tier": "TIER_2_EXACT_LAW"
+    },
+    {
+      "artifact_paths": {
+        "c11_shared_lib": "/tmp/vl-observer/build/libvlo_carleman_klimov_shamir_32bit.so",
+        "c11_source": "/tmp/vl-observer/build/vlo_carleman_klimov_shamir_32bit.c",
+        "carleman_matrix_json": "/tmp/vl-observer/build/vlo_carleman_klimov_shamir_32bit.json"
+      },
+      "ast_float_violations": 0,
+      "capsule_id": "cap_carleman_klimov_shamir_32bit",
+      "compression_ratio_x1000": 1943204296,
+      "details": {
+        "brute_oracle_t_1e6": 490909888,
+        "c11_pred_t_1e18": 2815164416,
+        "c11_pred_t_1e6": 490909888,
+        "c11_vs_brute_bit_err_1e6": 0,
+        "c11_vs_py_bit_err_1e18": 0,
+        "kempner_dim_mu": 32,
+        "objdump_fp_compute_count": 0,
+        "objdump_total_insns": 173,
+        "py_pred_t_1e18": 2815164416
+      },
+      "fp_compute_count": 0,
+      "modality": "SYMBOLIC_ORACLE",
+      "parity_lsb_drift": 0,
+      "remote_total_bytes": 17179869184,
+      "seed_bytes": 8841,
+      "status": "CERTIFIED",
+      "target_name": "klimov_shamir_32bit",
+      "tier": "TIER_2_EXACT_LAW"
+    }
+  ],
+  "contains_float": false,
+  "hypotheses": {
+    "neural": {
+      "cat0_width_ppm": 619530,
+      "discovered_family": "HYBRID_SPINE_PLUS_SHANNON_ORACLE",
+      "hypothesis_id": "hyp_neural_Qwen_Qwen3-0.6B",
+      "mdl_bits_exact": 5632,
+      "modality": "HTTP206_SURFACE",
+      "parameters": {
+        "classified_tensor_count": 8,
+        "decisions": [
+          {
+            "abs_end": 647536359,
+            "abs_start": 647535848,
+            "assigned_tier": "TIER_0_REMOTE_ORACLE",
+            "chunk_sha256": "f210ce2d57d7a1ecb050728afc3c6b559b996efed2872f83b4dd55341b308494",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 15790,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 662890,
+              "unique_exp_count": 11,
+              "unique_hi_byte_ppm": 46875,
+              "unique_u16_ppm": 894531
+            },
+            "shape": [
+              2048,
+              1024
+            ],
+            "tensor_bytes": 4194304,
+            "tensor_name": "model.layers.0.self_attn.q_proj.weight"
+          },
+          {
+            "abs_end": 641244647,
+            "abs_start": 641244136,
+            "assigned_tier": "TIER_1_STRUCTURED_SPINE",
+            "chunk_sha256": "99ee9e9cf7b04f65111568fca30cbd6e29366d9f5c3912c274c305631f59053b",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 17208,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 619140,
+              "unique_exp_count": 9,
+              "unique_hi_byte_ppm": 35156,
+              "unique_u16_ppm": 886718
+            },
+            "shape": [
+              1024,
+              1024
+            ],
+            "tensor_bytes": 2097152,
+            "tensor_name": "model.layers.0.self_attn.k_proj.weight"
+          },
+          {
+            "abs_end": 651730663,
+            "abs_start": 651730152,
+            "assigned_tier": "TIER_0_REMOTE_ORACLE",
+            "chunk_sha256": "9438bb6e92d9f62dea9e01527d9a8611169b46ab2f4791f0277770ebc2f2d664",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 15554,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 645702,
+              "unique_exp_count": 10,
+              "unique_hi_byte_ppm": 35156,
+              "unique_u16_ppm": 902343
+            },
+            "shape": [
+              1024,
+              1024
+            ],
+            "tensor_bytes": 2097152,
+            "tensor_name": "model.layers.0.self_attn.v_proj.weight"
+          },
+          {
+            "abs_end": 643341799,
+            "abs_start": 643341288,
+            "assigned_tier": "TIER_0_REMOTE_ORACLE",
+            "chunk_sha256": "67bcf41aa11082586d73dc50b76f1b73216525e49ad3c2507571d8659842520b",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 16064,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 671874,
+              "unique_exp_count": 11,
+              "unique_hi_byte_ppm": 42968,
+              "unique_u16_ppm": 914062
+            },
+            "shape": [
+              1024,
+              2048
+            ],
+            "tensor_bytes": 4194304,
+            "tensor_name": "model.layers.0.self_attn.o_proj.weight"
+          },
+          {
+            "abs_end": 628659431,
+            "abs_start": 628658920,
+            "assigned_tier": "TIER_0_REMOTE_ORACLE",
+            "chunk_sha256": "2f9619199997806a04b6844d93e1ed1a1009cadb65815b680241aaea1bd756c0",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 16207,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 696093,
+              "unique_exp_count": 12,
+              "unique_hi_byte_ppm": 50781,
+              "unique_u16_ppm": 921875
+            },
+            "shape": [
+              3072,
+              1024
+            ],
+            "tensor_bytes": 6291456,
+            "tensor_name": "model.layers.0.mlp.gate_proj.weight"
+          },
+          {
+            "abs_end": 622367975,
+            "abs_start": 622367464,
+            "assigned_tier": "TIER_0_REMOTE_ORACLE",
+            "chunk_sha256": "8f43cbd813ba7d51007f03fc23b8b360cd47473bded6b0a0b3506f64c3fbcec9",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 15285,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 654296,
+              "unique_exp_count": 10,
+              "unique_hi_byte_ppm": 39062,
+              "unique_u16_ppm": 917968
+            },
+            "shape": [
+              1024,
+              3072
+            ],
+            "tensor_bytes": 6291456,
+            "tensor_name": "model.layers.0.mlp.down_proj.weight"
+          },
+          {
+            "abs_end": 622365927,
+            "abs_start": 622365416,
+            "assigned_tier": "TIER_1_STRUCTURED_SPINE",
+            "chunk_sha256": "62a5a86c92c1e29244c32482f1d8ec8be2c77308029797dfe318f3c4053917d3",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 55,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 305077,
+              "unique_exp_count": 4,
+              "unique_hi_byte_ppm": 7812,
+              "unique_u16_ppm": 457031
+            },
+            "shape": [
+              1024
+            ],
+            "tensor_bytes": 2048,
+            "tensor_name": "model.layers.0.input_layernorm.weight"
+          },
+          {
+            "abs_end": 311200999,
+            "abs_start": 311200488,
+            "assigned_tier": "TIER_0_REMOTE_ORACLE",
+            "chunk_sha256": "ec27270c63a2c8f7a18c89b7cd81fe5779d0a9ba0353408a513599b2d6680f0a",
+            "dtype": "BF16",
+            "metrics": {
+              "adj_delta_mean_q0": 17713,
+              "sample_count": 256,
+              "shannon_wall_score_ppm": 701171,
+              "unique_exp_count": 13,
+              "unique_hi_byte_ppm": 50781,
+              "unique_u16_ppm": 894531
+            },
+            "shape": [
+              151936,
+              1024
+            ],
+            "tensor_bytes": 311164928,
+            "tensor_name": "model.embed_tokens.weight"
+          }
+        ],
+        "tier0_oracle_count": 6,
+        "tier0_total_bytes": 334233600,
+        "tier1_spine_count": 2,
+        "tier1_total_bytes": 2099200
+      },
+      "residual_surprise_ppm": 0,
+      "tier": "TIER_1_STRUCTURED_SPINE",
+      "trace_id": "trace_http206_Qwen_Qwen3-0.6B"
+    },
+    "signal8": {
+      "cat0_width_ppm": 0,
+      "discovered_family": "SIGNAL8_Z8_HARMONIC_PHASOR",
+      "hypothesis_id": "hyp_signal8_optical_acoustic_3mode",
+      "mdl_bits_exact": 66,
+      "modality": "SIGNAL8_WAVELENGTH",
+      "parameters": {
+        "discovered_modes": [
+          {
+            "amplitude_q12": 4096,
+            "omega_mod8": 1,
+            "phi0_mod8": 2
+          },
+          {
+            "amplitude_q12": 2048,
+            "omega_mod8": 3,
+            "phi0_mod8": 5
+          },
+          {
+            "amplitude_q12": 1024,
+            "omega_mod8": 5,
+            "phi0_mod8": 1
+          }
+        ],
+        "k3_cocycle_defects": 0,
+        "max_reconstruct_lsb_error": 0,
+        "num_samples_verified": 64,
+        "reframing_mismatches": 0
+      },
+      "residual_surprise_ppm": 0,
+      "tier": "TIER_2_EXACT_LAW",
+      "trace_id": "trace_signal8_optical_acoustic_3mode"
+    },
+    "symbolic_kempner": {
+      "cat0_width_ppm": 0,
+      "discovered_family": "KEMPNER_FALLING_FACTORIAL_CARLEMAN",
+      "hypothesis_id": "hyp_kempner_klimov_shamir_32bit",
+      "mdl_bits_exact": 30720,
+      "modality": "SYMBOLIC_ORACLE",
+      "parameters": {
+        "bits_n": 32,
+        "coset_period": 4,
+        "fast_forward_pred_x0_0": 2815164416,
+        "fast_forward_t": 1000000000000000000,
+        "kempner_dim_mu": 32,
+        "mod_y_bits": 30,
+        "one_step_errors": 0,
+        "one_step_test_count": 8,
+        "oracle_queries_used": 32,
+        "verify_bit_error": 0,
+        "verify_brute": 490909888,
+        "verify_pred": 490909888,
+        "verify_t": 1000000
+      },
+      "residual_surprise_ppm": 0,
+      "tier": "TIER_2_EXACT_LAW",
+      "trace_id": "trace_symbolic_klimov_shamir_32bit"
+    }
+  },
+  "receipt_sha256": "ff655c0d69c8f38be5634900d96553671a4d5453e5d46d4c1a0a714661d67c55",
+  "schema": "VLO_PHASES_1_TO_3_E2E_RECEIPT_V1"
+}

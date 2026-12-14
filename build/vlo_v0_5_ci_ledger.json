@@ -1,0 +1,180 @@
+{
+  "all_ci_passed": true,
+  "c11_audit_mode": "c11_source_zero_float",
+  "c11_binaries": [],
+  "c11_binary_count": 0,
+  "c11_source_count": 13,
+  "c11_source_fp_violations": 0,
+  "c11_source_lines_audited": 691,
+  "c11_sources": [
+    {
+      "bytes": 14315,
+      "code_lines": 74,
+      "fp_violation_count": 0,
+      "sha256": "f73abbe24e1fd3ca964865b2d08f0e65fd6549cffbcfb2dbe65101a35f4310d1",
+      "source": "build/vlo_carleman_klimov_shamir_32bit.c"
+    },
+    {
+      "bytes": 14315,
+      "code_lines": 74,
+      "fp_violation_count": 0,
+      "sha256": "f73abbe24e1fd3ca964865b2d08f0e65fd6549cffbcfb2dbe65101a35f4310d1",
+      "source": "build/vlo_carleman_ks32_phase4.c"
+    },
+    {
+      "bytes": 804,
+      "code_lines": 23,
+      "fp_violation_count": 0,
+      "sha256": "60636094d0ac87d9d711f07e7a02404bdb17708f3bd6f6b1e9a7c6494d63182e",
+      "source": "build/vlo_sheaf_h1_kernel.c"
+    },
+    {
+      "bytes": 762,
+      "code_lines": 17,
+      "fp_violation_count": 0,
+      "sha256": "712a33c770030fc776ce16b4c36d56b62ff9550abff69d2e51d6a19d7ef489a5",
+      "source": "build/vlo_signal8_optical_acoustic_3mode.c"
+    },
+    {
+      "bytes": 750,
+      "code_lines": 17,
+      "fp_violation_count": 0,
+      "sha256": "d22a9d9a412ed1ce75d6ce63764ca0683e6df069786f78424683a7b04aced954",
+      "source": "build/vlo_signal8_regime_shift_post.c"
+    },
+    {
+      "bytes": 549,
+      "code_lines": 9,
+      "fp_violation_count": 0,
+      "sha256": "798fc106c82b15a990c77ac2799e9a694d63aa5b462ec766a466689c2bb4d181",
+      "source": "frontier_binary_wasm/vlo_wasm_lifted.c"
+    },
+    {
+      "bytes": 3840,
+      "code_lines": 131,
+      "fp_violation_count": 0,
+      "sha256": "5137402cc7a2af75b0b5b422a40b6efda3148ceb731984fde6c31554e5d58496",
+      "source": "frontier_daemon_bridge/vlo_daemon_ipc.c"
+    },
+    {
+      "bytes": 2458,
+      "code_lines": 71,
+      "fp_violation_count": 0,
+      "sha256": "21b92f436e1350885a06a07818b832709c4ed1a45e30aac59467721f490d73c1",
+      "source": "frontier_moe/vlo_multishard_router.c"
+    },
+    {
+      "bytes": 3117,
+      "code_lines": 73,
+      "fp_violation_count": 0,
+      "sha256": "07732f0b2f026b6182ccf443221634269bcb55e8d415233d284f177c71a4ff39",
+      "source": "frontier_multiagent_web/vlo_multiagent_quorum.c"
+    },
+    {
+      "bytes": 1279,
+      "code_lines": 30,
+      "fp_violation_count": 0,
+      "sha256": "22dc0e1e790d82cb3dda3f1c823d00cd7f65897e3c03c8b82bd0dac3ba018ef5",
+      "source": "frontier_multimodal/vlo_audio_twin.c"
+    },
+    {
+      "bytes": 1274,
+      "code_lines": 28,
+      "fp_violation_count": 0,
+      "sha256": "aeb6436d639bf4b83efd4279883b5f456e23f53ef747cfd65bd0e475fc0f8ea4",
+      "source": "frontier_multimodal/vlo_video_twin.c"
+    },
+    {
+      "bytes": 2123,
+      "code_lines": 46,
+      "fp_violation_count": 0,
+      "sha256": "1456d731259d7993c278b34ba1998c40d0c28480c960af0d683708c3858c27b0",
+      "source": "frontier_rf_sdr/vlo_rf_sdr_twin.c"
+    },
+    {
+      "bytes": 2755,
+      "code_lines": 98,
+      "fp_violation_count": 0,
+      "sha256": "f4cec7678e57caf33de6f1c610611e996d919c3e7713aac7aee403190969601e",
+      "source": "frontier_webapi/vlo_webapi_fsm.c"
+    }
+  ],
+  "c11_total_fp_compute_count": 0,
+  "c11_total_insns_audited": 0,
+  "contains_float": false,
+  "ledger_sha256": "6b8d23800b5f9b96d2d98ae9c8092416b3cd8fdc93ddb261b36516dcc326595b",
+  "platform": "win32",
+  "python_ast_audit": {
+    "files_scanned": 32,
+    "violation_count": 0,
+    "violations": []
+  },
+  "receipt_count": 9,
+  "receipts": [
+    {
+      "bytes": 11877,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "17522a127d38bbd163c011d781845f4f21c9af24d8c2f9d1e86d7e657552c5de",
+      "receipt": "build/vlo_phases_1_to_3_receipt.json"
+    },
+    {
+      "bytes": 3646,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "6546cd4d9cf6055c6896365e5c0cf25b024eb474e79323baf1d670660f6a5199",
+      "receipt": "build/vlo_phase4_explorer_receipt.json"
+    },
+    {
+      "bytes": 11723,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "4821db90bb111147c314b01e46dcb43799a199aadb95b2ac8f1013233b629898",
+      "receipt": "frontier_moe/frontier_moe_receipt.json"
+    },
+    {
+      "bytes": 7536,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "6ad607cc2ca96002dfba3c4a6412dcd86b2c2cc209503d7ffe5f2ffabc1ddbf5",
+      "receipt": "frontier_multimodal/frontier_multimodal_receipt.json"
+    },
+    {
+      "bytes": 10280,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "c55362f11026e9b6ccf6be380db91d2ec0a73e6ee1403727162bccdd3c43df9f",
+      "receipt": "frontier_webapi/frontier_webapi_receipt.json"
+    },
+    {
+      "bytes": 5883,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "3bc20bd258c1e1e1b73514e4d46c74878c74870f3a965392ef78bd44fdd5c0ec",
+      "receipt": "frontier_daemon_bridge/frontier_daemon_bridge_receipt.json"
+    },
+    {
+      "bytes": 7304,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "27b1b041da2d86f1a0f9f7dec61c5133106f41dc2a2da302204d6b0b7313dc21",
+      "receipt": "frontier_rf_sdr/frontier_rf_sdr_receipt.json"
+    },
+    {
+      "bytes": 8819,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "b06923d4d2f45b1db0ac4cb04c0b8238e025be21cec3624edda3fb84edd79365",
+      "receipt": "frontier_binary_wasm/frontier_binary_wasm_receipt.json"
+    },
+    {
+      "bytes": 29249,
+      "contains_float": false,
+      "exists": true,
+      "file_sha256": "46cd2c88cf982381dd7cbd3525641c9bc46b5b7828bf4627e1bbdac2c9cbdbef",
+      "receipt": "frontier_multiagent_web/frontier_multiagent_web_receipt.json"
+    }
+  ],
+  "schema": "VLO_V0_5_CI_LEDGER_V1",
+  "version": "0.5.0"
+}

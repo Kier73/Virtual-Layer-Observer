@@ -1,0 +1,36 @@
+{
+  "enzymes": [
+    {
+      "amplitude_q12": 4096,
+      "enzyme_id": "osc_mode_0",
+      "omega_mod8": 1,
+      "phi0_mod8": 2,
+      "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+    },
+    {
+      "amplitude_q12": 2048,
+      "enzyme_id": "osc_mode_1",
+      "omega_mod8": 3,
+      "phi0_mod8": 5,
+      "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+    },
+    {
+      "amplitude_q12": 1024,
+      "enzyme_id": "osc_mode_2",
+      "omega_mod8": 5,
+      "phi0_mod8": 1,
+      "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+    }
+  ],
+  "gauge_group": "Z/8Z",
+  "k3_atomic_guard": true,
+  "profile": "VDNA_LANG_PROFILE_C_MOTIF_CRN",
+  "species": [
+    "mode_0_phase8",
+    "mode_1_phase8",
+    "mode_2_phase8",
+    "wave_re_q12",
+    "wave_im_q12"
+  ],
+  "target_name": "optical_acoustic_3mode"
+}

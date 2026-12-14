@@ -1,0 +1,256 @@
+{
+  "date_iso": "2026-12-13",
+  "day0_savce_zero_float_audit": {
+    "ast_files_scanned": 1,
+    "ast_float_violations": 0,
+    "c11_so_fp_compute_count": 0,
+    "contains_float": false
+  },
+  "overall_status": "CERTIFIED",
+  "rf_sdr_uhf_fhss_stream": {
+    "bytes_per_iq_sample": 4,
+    "capsule": {
+      "artifact_paths": {
+        "c11_shared_lib": "/tmp/vl-observer/frontier_rf_sdr/libvlo_rf_sdr_twin.so",
+        "c11_source": "/tmp/vl-observer/frontier_rf_sdr/vlo_rf_sdr_twin.c",
+        "crn_json": "/tmp/vl-observer/frontier_rf_sdr/vlo_rf_sdr_crn.json",
+        "source_iq16": "/tmp/vl-observer/frontier_rf_sdr/sdr_uhf_fhss_4096.iq16",
+        "verilog_rtl": "/tmp/vl-observer/frontier_rf_sdr/vlo_rf_sdr_fhss.v"
+      },
+      "ast_float_violations": 0,
+      "capsule_id": "cap_frontier_rf_sdr_uhf_fhss_4096",
+      "compression_ratio_x1000": 8039,
+      "details": {
+        "exact_iq_samples": 4096,
+        "exact_raw_iq_bytes": 16384,
+        "iq_samples_verified": 4096,
+        "max_iq_sample_lsb_drift": 0,
+        "max_raw_byte_drift": 0,
+        "objdump_fp_compute_count": 0,
+        "objdump_total_insns": 186,
+        "probe_fraction_ppm": 23437,
+        "probed_bytes": 384,
+        "probed_samples": 96,
+        "raw_iq_bytes_verified": 16384
+      },
+      "fp_compute_count": 0,
+      "modality": "SIGNAL8_WAVELENGTH",
+      "parity_lsb_drift": 0,
+      "remote_total_bytes": 16384,
+      "seed_bytes": 2038,
+      "status": "CERTIFIED",
+      "target_name": "sdr_uhf_fhss_4096",
+      "tier": "TIER_2_EXACT_LAW"
+    },
+    "fhss_hop_events": [
+      {
+        "carrier1_omega_after": 5,
+        "carrier1_omega_before": 2,
+        "detected_hop_t": 1025,
+        "detection_lag": 0,
+        "ground_truth_hop_t": 1025,
+        "hop_boundary_err_l1_lsb": 9888,
+        "hop_id": 1,
+        "pareto_probe_selection": {
+          "expected_total_h1_drop_ppm": 1000000,
+          "pareto_frontier_ids": [
+            "fhss_hop_1_iq_win_8samples"
+          ],
+          "selected_probe_ids": [
+            "fhss_hop_1_iq_win_8samples"
+          ],
+          "selected_probes": [
+            {
+              "cost_bytes": 32,
+              "expected_h1_drop_ppm": 1000000,
+              "probe_id": "fhss_hop_1_iq_win_8samples"
+            }
+          ],
+          "total_cost_bytes": 32
+        },
+        "sheaf_h1_after_relift": {
+          "details": {
+            "triangle_defects": [
+              {
+                "defect": 0,
+                "u": 0,
+                "v": 1,
+                "w": 2
+              }
+            ]
+          },
+          "edge_count": 3,
+          "frustrated_triangles": 0,
+          "max_edge_discrepancy_ppm": 0,
+          "observer_count": 3,
+          "obstruction_id": "h1_fhss_hop_1_resolved",
+          "status": "RESOLVED",
+          "target_name": "sdr_uhf_fhss_4096",
+          "total_h1_energy_ppm": 0,
+          "triangle_count": 1
+        },
+        "sheaf_h1_before_relift": {
+          "details": {
+            "triangle_defects": [
+              {
+                "defect": 1,
+                "u": 0,
+                "v": 1,
+                "w": 2
+              }
+            ]
+          },
+          "edge_count": 3,
+          "frustrated_triangles": 1,
+          "max_edge_discrepancy_ppm": 744578,
+          "observer_count": 3,
+          "obstruction_id": "h1_fhss_hop_1_obstructed",
+          "status": "OBSTRUCTED",
+          "target_name": "sdr_uhf_fhss_4096",
+          "total_h1_energy_ppm": 1489156,
+          "triangle_count": 1
+        }
+      },
+      {
+        "carrier1_omega_after": 3,
+        "carrier1_omega_before": 5,
+        "detected_hop_t": 2561,
+        "detection_lag": 0,
+        "ground_truth_hop_t": 2561,
+        "hop_boundary_err_l1_lsb": 8192,
+        "hop_id": 2,
+        "pareto_probe_selection": {
+          "expected_total_h1_drop_ppm": 1000000,
+          "pareto_frontier_ids": [
+            "fhss_hop_2_iq_win_8samples"
+          ],
+          "selected_probe_ids": [
+            "fhss_hop_2_iq_win_8samples"
+          ],
+          "selected_probes": [
+            {
+              "cost_bytes": 32,
+              "expected_h1_drop_ppm": 1000000,
+              "probe_id": "fhss_hop_2_iq_win_8samples"
+            }
+          ],
+          "total_cost_bytes": 32
+        },
+        "sheaf_h1_after_relift": {
+          "details": {
+            "triangle_defects": [
+              {
+                "defect": 0,
+                "u": 0,
+                "v": 1,
+                "w": 2
+              }
+            ]
+          },
+          "edge_count": 3,
+          "frustrated_triangles": 0,
+          "max_edge_discrepancy_ppm": 0,
+          "observer_count": 3,
+          "obstruction_id": "h1_fhss_hop_2_resolved",
+          "status": "RESOLVED",
+          "target_name": "sdr_uhf_fhss_4096",
+          "total_h1_energy_ppm": 0,
+          "triangle_count": 1
+        },
+        "sheaf_h1_before_relift": {
+          "details": {
+            "triangle_defects": [
+              {
+                "defect": 1,
+                "u": 0,
+                "v": 1,
+                "w": 2
+              }
+            ]
+          },
+          "edge_count": 3,
+          "frustrated_triangles": 1,
+          "max_edge_discrepancy_ppm": 891986,
+          "observer_count": 3,
+          "obstruction_id": "h1_fhss_hop_2_obstructed",
+          "status": "OBSTRUCTED",
+          "target_name": "sdr_uhf_fhss_4096",
+          "total_h1_energy_ppm": 1783972,
+          "triangle_count": 1
+        }
+      }
+    ],
+    "iq16_file_bytes": 16384,
+    "iq16_sha256": "d0f288ed19b0134dc6b1ba21282b674dff231bf8138096bef3786ca598d8b06d",
+    "lifted_fhss_segments": [
+      {
+        "carriers": [
+          {
+            "amplitude_q12": 6144,
+            "omega_mod8": 1,
+            "phi0_mod8": 0
+          },
+          {
+            "amplitude_q12": 4096,
+            "omega_mod8": 2,
+            "phi0_mod8": 1
+          }
+        ],
+        "k3_cocycle_defects": 0,
+        "lifter_max_lsb_err": 0,
+        "reframing_mismatches": 0,
+        "segment_id": 0,
+        "t_end": 1024,
+        "t_start": 0
+      },
+      {
+        "carriers": [
+          {
+            "amplitude_q12": 6144,
+            "omega_mod8": 1,
+            "phi0_mod8": 0
+          },
+          {
+            "amplitude_q12": 4096,
+            "omega_mod8": 5,
+            "phi0_mod8": 1
+          }
+        ],
+        "k3_cocycle_defects": 0,
+        "lifter_max_lsb_err": 0,
+        "reframing_mismatches": 0,
+        "segment_id": 1,
+        "t_end": 2560,
+        "t_start": 1025
+      },
+      {
+        "carriers": [
+          {
+            "amplitude_q12": 6144,
+            "omega_mod8": 1,
+            "phi0_mod8": 0
+          },
+          {
+            "amplitude_q12": 4096,
+            "omega_mod8": 3,
+            "phi0_mod8": 1
+          }
+        ],
+        "k3_cocycle_defects": 0,
+        "lifter_max_lsb_err": 0,
+        "reframing_mismatches": 0,
+        "segment_id": 2,
+        "t_end": 4095,
+        "t_start": 2561
+      }
+    ],
+    "num_iq_samples": 4096,
+    "probe_fraction_ppm": 23437,
+    "probe_packet_count": 96,
+    "probed_bytes": 384,
+    "probed_samples": 96,
+    "reframe_check_mismatches": 0
+  },
+  "schema_version": "VLO_FRONTIER_RF_SDR_RECEIPT_V1",
+  "work_dir": "/tmp/vl-observer/frontier_rf_sdr"
+}

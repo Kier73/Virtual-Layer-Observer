@@ -1,0 +1,140 @@
+{
+  "entries": [
+    {
+      "abs_end": 647536359,
+      "abs_start": 647535848,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "f210ce2d57d7a1ecb050728afc3c6b559b996efed2872f83b4dd55341b308494",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15790,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 662890,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 46875,
+        "unique_u16_ppm": 894531
+      },
+      "shape": [
+        2048,
+        1024
+      ],
+      "tensor_bytes": 4194304,
+      "tensor_name": "model.layers.0.self_attn.q_proj.weight"
+    },
+    {
+      "abs_end": 641244647,
+      "abs_start": 641244136,
+      "assigned_tier": "TIER_1_STRUCTURED_SPINE",
+      "chunk_sha256": "99ee9e9cf7b04f65111568fca30cbd6e29366d9f5c3912c274c305631f59053b",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 17208,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 619140,
+        "unique_exp_count": 9,
+        "unique_hi_byte_ppm": 35156,
+        "unique_u16_ppm": 886718
+      },
+      "shape": [
+        1024,
+        1024
+      ],
+      "tensor_bytes": 2097152,
+      "tensor_name": "model.layers.0.self_attn.k_proj.weight"
+    },
+    {
+      "abs_end": 651730663,
+      "abs_start": 651730152,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "9438bb6e92d9f62dea9e01527d9a8611169b46ab2f4791f0277770ebc2f2d664",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15554,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 645702,
+        "unique_exp_count": 10,
+        "unique_hi_byte_ppm": 35156,
+        "unique_u16_ppm": 902343
+      },
+      "shape": [
+        1024,
+        1024
+      ],
+      "tensor_bytes": 2097152,
+      "tensor_name": "model.layers.0.self_attn.v_proj.weight"
+    },
+    {
+      "abs_end": 643341799,
+      "abs_start": 643341288,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "67bcf41aa11082586d73dc50b76f1b73216525e49ad3c2507571d8659842520b",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 16064,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 671874,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 42968,
+        "unique_u16_ppm": 914062
+      },
+      "shape": [
+        1024,
+        2048
+      ],
+      "tensor_bytes": 4194304,
+      "tensor_name": "model.layers.0.self_attn.o_proj.weight"
+    },
+    {
+      "abs_end": 628659431,
+      "abs_start": 628658920,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "2f9619199997806a04b6844d93e1ed1a1009cadb65815b680241aaea1bd756c0",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 16207,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 696093,
+        "unique_exp_count": 12,
+        "unique_hi_byte_ppm": 50781,
+        "unique_u16_ppm": 921875
+      },
+      "shape": [
+        3072,
+        1024
+      ],
+      "tensor_bytes": 6291456,
+      "tensor_name": "model.layers.0.mlp.gate_proj.weight"
+    },
+    {
+      "abs_end": 622367975,
+      "abs_start": 622367464,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "8f43cbd813ba7d51007f03fc23b8b360cd47473bded6b0a0b3506f64c3fbcec9",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15285,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 654296,
+        "unique_exp_count": 10,
+        "unique_hi_byte_ppm": 39062,
+        "unique_u16_ppm": 917968
+      },
+      "shape": [
+        1024,
+        3072
+      ],
+      "tensor_bytes": 6291456,
+      "tensor_name": "model.layers.0.mlp.down_proj.weight"
+    }
+  ],
+  "etag_sha256": "22cd4ed6a193b926",
+  "format": "GTN_V2_2_HYBRID_AUTO_OBSERVED",
+  "remote_total_bytes": 1503300328,
+  "seed_binary_bytes": 186,
+  "source_uri": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/model.safetensors",
+  "target_name": "Qwen/Qwen3-0.6B",
+  "tensor_count_total": 311,
+  "tier0_oracle_count": 5,
+  "tier1_spine_count": 1,
+  "total_params": 751632384
+}

@@ -1,0 +1,323 @@
+{
+  "audits": {
+    "ast_zero_float": {
+      "files_scanned": 1,
+      "violation_count": 0,
+      "violations": []
+    },
+    "contains_float": false
+  },
+  "cfg_quotient": {
+    "active_semantic_instructions": 12,
+    "decoded_instruction_count": 14,
+    "minimal_quotient_state_count": 12,
+    "nop_instruction_count": 2,
+    "raw_cfg_state_count": 28,
+    "state_reduction_count": 16
+  },
+  "contracts": {
+    "capsule": {
+      "artifact_paths": {
+        "c11_shared_lib": "/tmp/vl-observer/frontier_binary_wasm/libvlo_wasm_lifted.so",
+        "c11_source": "/tmp/vl-observer/frontier_binary_wasm/vlo_wasm_lifted.c",
+        "verilog_rtl": "/tmp/vl-observer/frontier_binary_wasm/vlo_wasm_lifted.v",
+        "wasm_binary": "/tmp/vl-observer/frontier_binary_wasm/opaque_target.wasm"
+      },
+      "ast_float_violations": 0,
+      "capsule_id": "cap_frontier_binary_wasm_001",
+      "compression_ratio_x1000": 1909,
+      "details": {
+        "objdump_fp_compute_count": 0,
+        "objdump_total_insns": 95,
+        "test_vectors_exact_matches": 1000,
+        "test_vectors_total": 1000
+      },
+      "fp_compute_count": 0,
+      "modality": "WASM_BINARY_BYTECODE",
+      "parity_lsb_drift": 0,
+      "remote_total_bytes": 63,
+      "seed_bytes": 33,
+      "status": "CERTIFIED",
+      "target_name": "opaque_target.wasm",
+      "tier": "TIER_2_EXACT_LAW"
+    },
+    "hypothesis": {
+      "cat0_width_ppm": 0,
+      "discovered_family": "WASM_I32_MODULAR_STACK_TRANSFORM",
+      "hypothesis_id": "hyp_wasm_lifted_step_001",
+      "mdl_bits_exact": 264,
+      "modality": "WASM_BINARY_BYTECODE",
+      "parameters": {
+        "lifted_c11_expression": "(uint32_t)((uint32_t)((uint32_t)((uint32_t)(x * UINT32_C(1103515245)) + UINT32_C(12345)) ^ (uint32_t)(x >> (UINT32_C(3) & UINT32_C(31)))) & UINT32_C(65535))",
+        "lifted_verilog_expression": "((((x_in * 32'd1103515245) + 32'd12345) ^ (x_in >> (32'd3 & 32'd31))) & 32'd65535)",
+        "quotient_states_after": 12,
+        "quotient_states_before": 28
+      },
+      "residual_surprise_ppm": 0,
+      "tier": "TIER_2_EXACT_LAW",
+      "trace_id": "trace_frontier_binary_wasm_001"
+    },
+    "trace": {
+      "metadata": {
+        "exported_name": "step",
+        "section_count": 4,
+        "wasm_sha256": "e3742218ab720494ec704dd1f711ce2a7fc787d2ebc4246759c2a22dfee16017"
+      },
+      "modality": "WASM_BINARY_BYTECODE",
+      "packet_count": 1,
+      "packets": [
+        {
+          "byte_range": [
+            30,
+            63
+          ],
+          "etag_sha256": "e3742218ab720494ec704dd1f711ce2a7fc787d2ebc4246759c2a22dfee16017",
+          "modality": "WASM_BINARY_BYTECODE",
+          "observer_frame_id": 1,
+          "packet_id": 0,
+          "payload": {
+            "decoded_instruction_count": 14,
+            "exported_function": "step",
+            "section": "Code"
+          },
+          "source_uri": "/tmp/vl-observer/frontier_binary_wasm/opaque_target.wasm"
+        }
+      ],
+      "probe_fraction_ppm": 523809,
+      "probed_bytes": 33,
+      "provenance_hash": "ab2692af96edf3c6aa50b887902dd931de43b313dd3616cc14f50510471ca14a",
+      "remote_total_bytes": 63,
+      "source_uri": "/tmp/vl-observer/frontier_binary_wasm/opaque_target.wasm",
+      "target_name": "opaque_target.wasm",
+      "trace_id": "trace_frontier_binary_wasm_001"
+    }
+  },
+  "date_utc": "2026-12-13",
+  "receipt_sha256": "a269e5e3a6a61e885f0eb9f4f8d951967b3b0eca4bfdcd0def1fe8fd86df5a24",
+  "schema_version": "vlo_frontier_binary_wasm_v1",
+  "sheaf_h1": {
+    "after_probe": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 0,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          }
+        ]
+      },
+      "edge_count": 3,
+      "frustrated_triangles": 0,
+      "max_edge_discrepancy_ppm": 0,
+      "observer_count": 3,
+      "obstruction_id": "h1_wasm_after_probe",
+      "status": "RESOLVED",
+      "target_name": "opaque_target.wasm",
+      "total_h1_energy_ppm": 0,
+      "triangle_count": 1
+    },
+    "before_probe": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 669518,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          }
+        ]
+      },
+      "edge_count": 3,
+      "frustrated_triangles": 1,
+      "max_edge_discrepancy_ppm": 334759,
+      "observer_count": 3,
+      "obstruction_id": "h1_wasm_before_probe",
+      "status": "OBSTRUCTED",
+      "target_name": "opaque_target.wasm",
+      "total_h1_energy_ppm": 669518,
+      "triangle_count": 1
+    },
+    "frustrated_triangles_after": 0,
+    "frustrated_triangles_before": 1,
+    "pareto_probe_selection": {
+      "expected_total_h1_drop_ppm": 334759,
+      "pareto_frontier_ids": [
+        "probe_func_export",
+        "probe_code_section"
+      ],
+      "selected_probe_ids": [
+        "probe_code_section"
+      ],
+      "selected_probes": [
+        {
+          "byte_range": [
+            30,
+            63
+          ],
+          "cost_bytes": 33,
+          "expected_h1_drop_ppm": 334759,
+          "probe_id": "probe_code_section",
+          "section": "Code"
+        }
+      ],
+      "total_cost_bytes": 33
+    }
+  },
+  "target_binary": {
+    "code_section_bytes": 33,
+    "code_section_span": [
+      30,
+      63
+    ],
+    "decoded_instructions": [
+      {
+        "byte_offset": 35,
+        "immediate": 0,
+        "mnemonic": "local.get",
+        "opcode": 32,
+        "pc": 0
+      },
+      {
+        "byte_offset": 37,
+        "immediate": null,
+        "mnemonic": "nop",
+        "opcode": 1,
+        "pc": 1
+      },
+      {
+        "byte_offset": 38,
+        "immediate": 1103515245,
+        "mnemonic": "i32.const",
+        "opcode": 65,
+        "pc": 2
+      },
+      {
+        "byte_offset": 44,
+        "immediate": null,
+        "mnemonic": "i32.mul",
+        "opcode": 108,
+        "pc": 3
+      },
+      {
+        "byte_offset": 45,
+        "immediate": 12345,
+        "mnemonic": "i32.const",
+        "opcode": 65,
+        "pc": 4
+      },
+      {
+        "byte_offset": 49,
+        "immediate": null,
+        "mnemonic": "i32.add",
+        "opcode": 106,
+        "pc": 5
+      },
+      {
+        "byte_offset": 50,
+        "immediate": null,
+        "mnemonic": "nop",
+        "opcode": 1,
+        "pc": 6
+      },
+      {
+        "byte_offset": 51,
+        "immediate": 0,
+        "mnemonic": "local.get",
+        "opcode": 32,
+        "pc": 7
+      },
+      {
+        "byte_offset": 53,
+        "immediate": 3,
+        "mnemonic": "i32.const",
+        "opcode": 65,
+        "pc": 8
+      },
+      {
+        "byte_offset": 55,
+        "immediate": null,
+        "mnemonic": "i32.shr_u",
+        "opcode": 118,
+        "pc": 9
+      },
+      {
+        "byte_offset": 56,
+        "immediate": null,
+        "mnemonic": "i32.xor",
+        "opcode": 115,
+        "pc": 10
+      },
+      {
+        "byte_offset": 57,
+        "immediate": 65535,
+        "mnemonic": "i32.const",
+        "opcode": 65,
+        "pc": 11
+      },
+      {
+        "byte_offset": 61,
+        "immediate": null,
+        "mnemonic": "i32.and",
+        "opcode": 113,
+        "pc": 12
+      },
+      {
+        "byte_offset": 62,
+        "immediate": null,
+        "mnemonic": "end",
+        "opcode": 11,
+        "pc": 13
+      }
+    ],
+    "exports": [
+      {
+        "index": 0,
+        "kind": 0,
+        "name": "step"
+      }
+    ],
+    "path": "/tmp/vl-observer/frontier_binary_wasm/opaque_target.wasm",
+    "section_count": 4,
+    "sections": [
+      {
+        "end_byte": 16,
+        "payload_bytes": 6,
+        "section_id": 1,
+        "start_byte": 8
+      },
+      {
+        "end_byte": 20,
+        "payload_bytes": 2,
+        "section_id": 3,
+        "start_byte": 16
+      },
+      {
+        "end_byte": 30,
+        "payload_bytes": 8,
+        "section_id": 7,
+        "start_byte": 20
+      },
+      {
+        "end_byte": 63,
+        "payload_bytes": 31,
+        "section_id": 10,
+        "start_byte": 30
+      }
+    ],
+    "sha256": "e3742218ab720494ec704dd1f711ce2a7fc787d2ebc4246759c2a22dfee16017",
+    "total_bytes": 63
+  },
+  "transpilation_and_parity": {
+    "c11_shared_lib": "/tmp/vl-observer/frontier_binary_wasm/libvlo_wasm_lifted.so",
+    "c11_source": "/tmp/vl-observer/frontier_binary_wasm/vlo_wasm_lifted.c",
+    "fp_compute_count": 0,
+    "lifted_c11_expression": "(uint32_t)((uint32_t)((uint32_t)((uint32_t)(x * UINT32_C(1103515245)) + UINT32_C(12345)) ^ (uint32_t)(x >> (UINT32_C(3) & UINT32_C(31)))) & UINT32_C(65535))",
+    "lifted_verilog_expression": "((((x_in * 32'd1103515245) + 32'd12345) ^ (x_in >> (32'd3 & 32'd31))) & 32'd65535)",
+    "objdump_total_insns": 95,
+    "parity_lsb_drift": 0,
+    "test_vectors_exact_matches": 1000,
+    "test_vectors_total": 1000,
+    "verilog_rtl": "/tmp/vl-observer/frontier_binary_wasm/vlo_wasm_lifted.v"
+  }
+}

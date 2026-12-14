@@ -1,0 +1,266 @@
+{
+  "audio_wav_pcm_stream": {
+    "capsule": {
+      "artifact_paths": {
+        "c11_shared_lib": "/tmp/vl-observer/frontier_multimodal/libvlo_audio_twin.so",
+        "c11_source": "/tmp/vl-observer/frontier_multimodal/vlo_audio_twin.c",
+        "crn_json": "/tmp/vl-observer/frontier_multimodal/vlo_audio_twin_crn.json",
+        "source_wav": "/tmp/vl-observer/frontier_multimodal/acoustic_doppler_shift.wav",
+        "verilog_rtl": "/tmp/vl-observer/frontier_multimodal/vlo_audio_twin.v"
+      },
+      "ast_float_violations": 0,
+      "capsule_id": "cap_frontier_audio_wav_doppler",
+      "compression_ratio_x1000": 315,
+      "details": {
+        "exact_pcm_bytes": 512,
+        "exact_samples": 256,
+        "max_pcm_byte_drift": 0,
+        "max_sample_lsb_drift": 0,
+        "objdump_fp_compute_count": 0,
+        "objdump_total_insns": 119,
+        "pcm_bytes_verified": 512,
+        "samples_verified": 256
+      },
+      "fp_compute_count": 0,
+      "modality": "SIGNAL8_WAVELENGTH",
+      "parity_lsb_drift": 0,
+      "remote_total_bytes": 556,
+      "seed_bytes": 1765,
+      "status": "CERTIFIED",
+      "target_name": "acoustic_doppler_shift",
+      "tier": "TIER_2_EXACT_LAW"
+    },
+    "detected_shift_t": 129,
+    "detection_lag": 0,
+    "ground_truth_shift_t": 129,
+    "lifted_post_modes": [
+      {
+        "amplitude_q12": 8192,
+        "omega_mod8": 1,
+        "phi0_mod8": 0
+      },
+      {
+        "amplitude_q12": 4096,
+        "omega_mod8": 2,
+        "phi0_mod8": 1
+      },
+      {
+        "amplitude_q12": 4096,
+        "omega_mod8": 4,
+        "phi0_mod8": 0
+      }
+    ],
+    "lifted_pre_modes": [
+      {
+        "amplitude_q12": 8192,
+        "omega_mod8": 1,
+        "phi0_mod8": 0
+      },
+      {
+        "amplitude_q12": 4096,
+        "omega_mod8": 2,
+        "phi0_mod8": 1
+      },
+      {
+        "amplitude_q12": 4096,
+        "omega_mod8": 3,
+        "phi0_mod8": 0
+      }
+    ],
+    "num_samples": 256,
+    "pareto_probe_selection": {
+      "expected_total_h1_drop_ppm": 1000000,
+      "pareto_frontier_ids": [
+        "pcm_win_8samples"
+      ],
+      "selected_probe_ids": [
+        "pcm_win_8samples"
+      ],
+      "selected_probes": [
+        {
+          "cost_bytes": 16,
+          "expected_h1_drop_ppm": 1000000,
+          "probe_id": "pcm_win_8samples"
+        }
+      ],
+      "total_cost_bytes": 16
+    },
+    "post_lifter_k3_defects": 0,
+    "post_lifter_reframing_mismatches": 0,
+    "pre_lifter_k3_defects": 0,
+    "pre_lifter_reframing_mismatches": 0,
+    "sample_rate_hz": 8000,
+    "sheaf_h1_after_relift": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 0,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          }
+        ]
+      },
+      "edge_count": 3,
+      "frustrated_triangles": 0,
+      "max_edge_discrepancy_ppm": 0,
+      "observer_count": 3,
+      "obstruction_id": "h1_audio_doppler_resolved",
+      "status": "RESOLVED",
+      "target_name": "acoustic_doppler_shift",
+      "total_h1_energy_ppm": 0,
+      "triangle_count": 1
+    },
+    "sheaf_h1_before_relift": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 1,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          }
+        ]
+      },
+      "edge_count": 3,
+      "frustrated_triangles": 1,
+      "max_edge_discrepancy_ppm": 1000000,
+      "observer_count": 3,
+      "obstruction_id": "h1_audio_doppler_shift",
+      "status": "OBSTRUCTED",
+      "target_name": "acoustic_doppler_shift",
+      "total_h1_energy_ppm": 2000000,
+      "triangle_count": 1
+    },
+    "shift_sample_err_lsb": 1200,
+    "wav_file_bytes": 556,
+    "wav_header_bytes": 44,
+    "wav_pcm_bytes": 512,
+    "wav_sha256": "bb5138209ef86e025394d2ce36ec3398ccb41bbf8860d620947cd6917a48a0ea"
+  },
+  "date_iso": "2026-12-13",
+  "day0_savce_zero_float_audit": {
+    "ast_files_scanned": 1,
+    "ast_float_violations": 0,
+    "audio_so_fp_compute_count": 0,
+    "contains_float": false,
+    "video_so_fp_compute_count": 0
+  },
+  "overall_status": "CERTIFIED",
+  "schema_version": "VLO_FRONTIER_MULTIMODAL_RECEIPT_V1",
+  "video_rgb24_stream": {
+    "capsule": {
+      "artifact_paths": {
+        "c11_shared_lib": "/tmp/vl-observer/frontier_multimodal/libvlo_video_twin.so",
+        "c11_source": "/tmp/vl-observer/frontier_multimodal/vlo_video_twin.c",
+        "crn_json": "/tmp/vl-observer/frontier_multimodal/vlo_video_twin_crn.json",
+        "source_rgb24": "/tmp/vl-observer/frontier_multimodal/optical_grating_32x32x48.rgb24",
+        "verilog_rtl": "/tmp/vl-observer/frontier_multimodal/vlo_video_twin.v"
+      },
+      "ast_float_violations": 0,
+      "capsule_id": "cap_frontier_video_rgb24_grating",
+      "compression_ratio_x1000": 155873,
+      "details": {
+        "exact_video_bytes": 147456,
+        "max_video_byte_lsb_drift": 0,
+        "objdump_fp_compute_count": 0,
+        "objdump_total_insns": 142,
+        "probe_fraction_ppm": 3906,
+        "probed_bytes": 576,
+        "total_video_bytes_verified": 147456
+      },
+      "fp_compute_count": 0,
+      "modality": "SIGNAL8_WAVELENGTH",
+      "parity_lsb_drift": 0,
+      "remote_total_bytes": 147456,
+      "seed_bytes": 946,
+      "status": "CERTIFIED",
+      "target_name": "optical_grating_32x32x48",
+      "tier": "TIER_2_EXACT_LAW"
+    },
+    "channels": 3,
+    "detected_shift_t": 25,
+    "detection_lag": 0,
+    "frames": 48,
+    "ground_truth_shift_t": 25,
+    "height": 32,
+    "k3_spatial_defects": 0,
+    "lifted_dispersion_law": {
+      "kx": 1,
+      "ky": 2,
+      "omega_post": 3,
+      "omega_pre": 1,
+      "phi0_post": 0,
+      "phi0_pre": 0
+    },
+    "pareto_probe_selection": {
+      "expected_total_h1_drop_ppm": 1000000,
+      "pareto_frontier_ids": [
+        "sparse_2frame_stencil"
+      ],
+      "selected_probe_ids": [
+        "sparse_2frame_stencil"
+      ],
+      "selected_probes": [
+        {
+          "cost_bytes": 24,
+          "expected_h1_drop_ppm": 1000000,
+          "probe_id": "sparse_2frame_stencil"
+        }
+      ],
+      "total_cost_bytes": 24
+    },
+    "probe_fraction_ppm": 3906,
+    "probe_packet_count": 192,
+    "probed_bytes": 576,
+    "rgb24_file_bytes": 147456,
+    "rgb24_sha256": "b86ef2b36e1ef1639197d466357a78ed943c412cea705f65082055818fb6ca91",
+    "sheaf_h1_after_relift": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 0,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          }
+        ]
+      },
+      "edge_count": 3,
+      "frustrated_triangles": 0,
+      "max_edge_discrepancy_ppm": 0,
+      "observer_count": 3,
+      "obstruction_id": "h1_video_grating_resolved",
+      "status": "RESOLVED",
+      "target_name": "optical_grating_32x32x48",
+      "total_h1_energy_ppm": 0,
+      "triangle_count": 1
+    },
+    "sheaf_h1_before_relift": {
+      "details": {
+        "triangle_defects": [
+          {
+            "defect": 1,
+            "u": 0,
+            "v": 1,
+            "w": 2
+          }
+        ]
+      },
+      "edge_count": 3,
+      "frustrated_triangles": 1,
+      "max_edge_discrepancy_ppm": 250000,
+      "observer_count": 3,
+      "obstruction_id": "h1_video_grating_shift",
+      "status": "OBSTRUCTED",
+      "target_name": "optical_grating_32x32x48",
+      "total_h1_energy_ppm": 500000,
+      "triangle_count": 1
+    },
+    "shift_phase_jump_mod8": 2,
+    "temporal_slice_post_reframing_mismatches": 0,
+    "temporal_slice_pre_reframing_mismatches": 0,
+    "width": 32
+  },
+  "work_dir": "/tmp/vl-observer/frontier_multimodal"
+}

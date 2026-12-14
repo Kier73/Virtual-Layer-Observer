@@ -1,0 +1,41 @@
+{
+  "dimensions": {
+    "channels": 3,
+    "frames": 48,
+    "height": 32,
+    "width": 32
+  },
+  "dispersion_law": {
+    "kx": 1,
+    "ky": 2,
+    "omega_post": 3,
+    "omega_pre": 1,
+    "phi0_post": 0,
+    "phi0_pre": 0
+  },
+  "enzymes": [
+    {
+      "enzyme_id": "grating_x_stepper",
+      "rule": "phase_x_next = (phase_cur + kx) & 7",
+      "step_mod8": 1
+    },
+    {
+      "enzyme_id": "grating_y_stepper",
+      "rule": "phase_y_next = (phase_cur + ky) & 7",
+      "step_mod8": 2
+    },
+    {
+      "enzyme_id": "grating_t_stepper",
+      "omega_post_mod8": 3,
+      "omega_pre_mod8": 1,
+      "rule": "phase_t = (t < shift_frame) ? ((omega_pre*t) & 7) : ((omega_post*t) & 7)",
+      "shift_frame": 25
+    }
+  ],
+  "gauge_group": "Z/8Z",
+  "k3_atomic_guard": true,
+  "modality": "VIDEO_RGB24_SPATIOTEMPORAL_SIGNAL8",
+  "profile": "VDNA_LANG_PROFILE_C_MOTIF_CRN",
+  "regime_shift_frame": 25,
+  "target_name": "optical_grating_32x32x48"
+}

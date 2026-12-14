@@ -1,0 +1,335 @@
+{
+  "aggregate": {
+    "aggregate_compression_ratio_int": 305438407,
+    "aggregate_probe_fraction_ppm": 14,
+    "models_certified": 2,
+    "probed_shards_across_models": 6,
+    "total_parity_lsb_drift": 0,
+    "total_probed_bytes": 2451200,
+    "total_remote_bytes": 174710769144,
+    "total_seed_bytes": 572,
+    "total_shards_across_models": 49
+  },
+  "all_passed": true,
+  "ast_zero_float_audit": {
+    "files_scanned": 1,
+    "violation_count": 0,
+    "violations": []
+  },
+  "c11_multishard_router": {
+    "c11_shared_lib": "/tmp/vl-observer/frontier_moe/libvlo_multishard_router.so",
+    "c11_source": "/tmp/vl-observer/frontier_moe/vlo_multishard_router.c",
+    "fp_compute_count": 0,
+    "objdump_total_insns": 188
+  },
+  "contains_float": false,
+  "discovery_probe_log": [
+    {
+      "repo_id": "Qwen/Qwen3-30B-A3B",
+      "status": "SELECTED"
+    },
+    {
+      "repo_id": "Qwen/Qwen4-35B-A3B",
+      "status": "SELECTED"
+    }
+  ],
+  "models": [
+    {
+      "c11_py_checksum_pairs": [
+        {
+          "c11_q8_checksum": 71,
+          "lsb_diff": 0,
+          "py_q8_checksum": 71,
+          "shard_id": 0
+        },
+        {
+          "c11_q8_checksum": -390,
+          "lsb_diff": 0,
+          "py_q8_checksum": -390,
+          "shard_id": 1
+        },
+        {
+          "c11_q8_checksum": -84,
+          "lsb_diff": 0,
+          "py_q8_checksum": -84,
+          "shard_id": 2
+        }
+      ],
+      "c11_route_violations": 0,
+      "capsule_status": "CERTIFIED",
+      "compression_ratio_int": 213511347,
+      "compression_ratio_x1000": 213511347020,
+      "contested_shards": [
+        "model-00001-of-00016.safetensors",
+        "model-00004-of-00016.safetensors",
+        "model-00005-of-00016.safetensors"
+      ],
+      "contested_tensor_count": 4,
+      "disambig_results": [
+        {
+          "byte_range": [
+            1208119952,
+            1208120463
+          ],
+          "bytes_read": 512,
+          "etag_verified": true,
+          "probe_id": "Qwen/Qwen3-30B-A3B::model-00004-of-00016.safetensors::model.layers.10.mlp.gate.weight",
+          "shard_filename": "model-00004-of-00016.safetensors",
+          "window2_shannon_wall_score_ppm": 695312,
+          "window2_unique_exp_count": 12
+        },
+        {
+          "byte_range": [
+            131232,
+            131743
+          ],
+          "bytes_read": 512,
+          "etag_verified": true,
+          "probe_id": "Qwen/Qwen3-30B-A3B::model-00001-of-00016.safetensors::model.embed_tokens.weight",
+          "shard_filename": "model-00001-of-00016.safetensors",
+          "window2_shannon_wall_score_ppm": 691015,
+          "window2_unique_exp_count": 12
+        },
+        {
+          "byte_range": [
+            830641128,
+            830641639
+          ],
+          "bytes_read": 512,
+          "etag_verified": true,
+          "probe_id": "Qwen/Qwen3-30B-A3B::model-00005-of-00016.safetensors::model.layers.13.mlp.experts.0.gate_proj.weight",
+          "shard_filename": "model-00005-of-00016.safetensors",
+          "window2_shannon_wall_score_ppm": 615234,
+          "window2_unique_exp_count": 9
+        },
+        {
+          "byte_range": [
+            827495400,
+            827495911
+          ],
+          "bytes_read": 512,
+          "etag_verified": true,
+          "probe_id": "Qwen/Qwen3-30B-A3B::model-00005-of-00016.safetensors::model.layers.13.mlp.experts.0.down_proj.weight",
+          "shard_filename": "model-00005-of-00016.safetensors",
+          "window2_shannon_wall_score_ppm": 658202,
+          "window2_unique_exp_count": 11
+        }
+      ],
+      "gtns_binary_path": "/tmp/vl-observer/frontier_moe/multishard_Qwen_Qwen3-30B-A3B.gtns",
+      "gtns_manifest_path": "/tmp/vl-observer/frontier_moe/multishard_Qwen_Qwen3-30B-A3B.gtns.json",
+      "h1_post_frustrated": 0,
+      "h1_pre_frustrated": 1,
+      "h1_status": "RESOLVED",
+      "http_requests": 21,
+      "model_type": "qwen3_moe",
+      "num_experts": 128,
+      "num_experts_per_tok": 8,
+      "pareto_probes_executed": 4,
+      "parity_lsb_drift": 0,
+      "probe_fraction_ppm": 35,
+      "probed_bytes_h1_disambig": 2048,
+      "probed_bytes_initial": 2146441,
+      "probed_bytes_roundtrip_verify": 1536,
+      "probed_bytes_total": 2150025,
+      "probed_shards": 3,
+      "remote_total_bytes": 61064245248,
+      "repo_id": "Qwen/Qwen3-30B-A3B",
+      "roundtrip_verified_slices": 3,
+      "seed_bytes": 286,
+      "shard_records": [
+        {
+          "data_base_offset": 130720,
+          "etag_sha256": "1eb92387b3f7785d",
+          "header_bytes": 130712,
+          "probed_tensors_in_shard": [
+            "model.embed_tokens.weight",
+            "model.layers.0.input_layernorm.weight"
+          ],
+          "shard_filename": "model-00001-of-00016.safetensors",
+          "shard_id": 0,
+          "shard_role": "embed_or_attn_spine",
+          "shard_total_bytes": 3999417504,
+          "shard_uri": "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/main/model-00001-of-00016.safetensors",
+          "tensor_count_in_shard": 1063
+        },
+        {
+          "data_base_offset": 155792,
+          "etag_sha256": "9f14171c22091d04",
+          "header_bytes": 155784,
+          "probed_tensors_in_shard": [
+            "model.layers.10.mlp.gate.weight",
+            "model.layers.10.input_layernorm.weight"
+          ],
+          "shard_filename": "model-00004-of-00016.safetensors",
+          "shard_id": 1,
+          "shard_role": "moe_router_gate_spine",
+          "shard_total_bytes": 3999975056,
+          "shard_uri": "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/main/model-00004-of-00016.safetensors",
+          "tensor_count_in_shard": 1262
+        },
+        {
+          "data_base_offset": 156136,
+          "etag_sha256": "af4d33224de3ea41",
+          "header_bytes": 156128,
+          "probed_tensors_in_shard": [
+            "model.layers.13.mlp.experts.0.down_proj.weight",
+            "model.layers.13.mlp.experts.0.gate_proj.weight"
+          ],
+          "shard_filename": "model-00005-of-00016.safetensors",
+          "shard_id": 2,
+          "shard_role": "moe_expert_mlp_residue",
+          "shard_total_bytes": 3999975400,
+          "shard_uri": "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/main/model-00005-of-00016.safetensors",
+          "tensor_count_in_shard": 1262
+        }
+      ],
+      "tier0_oracle_count": 4,
+      "tier1_spine_count": 2,
+      "total_shards": 16,
+      "total_tensors_in_model": 18867
+    },
+    {
+      "c11_py_checksum_pairs": [
+        {
+          "c11_q8_checksum": -5,
+          "lsb_diff": 0,
+          "py_q8_checksum": -5,
+          "shard_id": 0
+        },
+        {
+          "c11_q8_checksum": -115,
+          "lsb_diff": 0,
+          "py_q8_checksum": -115,
+          "shard_id": 1
+        },
+        {
+          "c11_q8_checksum": -160,
+          "lsb_diff": 0,
+          "py_q8_checksum": -160,
+          "shard_id": 2
+        }
+      ],
+      "c11_route_violations": 0,
+      "capsule_status": "CERTIFIED",
+      "compression_ratio_int": 397365468,
+      "compression_ratio_x1000": 397365468167,
+      "contested_shards": [
+        "model-00033-of-00033.safetensors",
+        "model-00012-of-00033.safetensors"
+      ],
+      "contested_tensor_count": 3,
+      "disambig_results": [
+        {
+          "byte_range": [
+            46301912,
+            46302423
+          ],
+          "bytes_read": 512,
+          "etag_verified": true,
+          "probe_id": "Qwen/Qwen4-35B-A3B::model-00033-of-00033.safetensors::model.language_model.layers.0.mlp.gate.weight",
+          "shard_filename": "model-00033-of-00033.safetensors",
+          "window2_shannon_wall_score_ppm": 662890,
+          "window2_unique_exp_count": 10
+        },
+        {
+          "byte_range": [
+            1073743040,
+            1073743551
+          ],
+          "bytes_read": 512,
+          "etag_verified": true,
+          "probe_id": "Qwen/Qwen4-35B-A3B::model-00012-of-00033.safetensors::model.language_model.layers.1.mlp.experts.gate_up_proj",
+          "shard_filename": "model-00012-of-00033.safetensors",
+          "window2_shannon_wall_score_ppm": 667187,
+          "window2_unique_exp_count": 11
+        },
+        {
+          "byte_range": [
+            1216,
+            1727
+          ],
+          "bytes_read": 512,
+          "etag_verified": true,
+          "probe_id": "Qwen/Qwen4-35B-A3B::model-00012-of-00033.safetensors::model.language_model.layers.0.mlp.experts.down_proj",
+          "shard_filename": "model-00012-of-00033.safetensors",
+          "window2_shannon_wall_score_ppm": 649218,
+          "window2_unique_exp_count": 10
+        }
+      ],
+      "gtns_binary_path": "/tmp/vl-observer/frontier_moe/multishard_Qwen_Qwen4-35B-A3B.gtns",
+      "gtns_manifest_path": "/tmp/vl-observer/frontier_moe/multishard_Qwen_Qwen4-35B-A3B.gtns.json",
+      "h1_post_frustrated": 0,
+      "h1_pre_frustrated": 1,
+      "h1_status": "RESOLVED",
+      "http_requests": 20,
+      "model_type": "qwen4_moe",
+      "num_experts": 0,
+      "num_experts_per_tok": 0,
+      "pareto_probes_executed": 3,
+      "parity_lsb_drift": 0,
+      "probe_fraction_ppm": 2,
+      "probed_bytes_h1_disambig": 1536,
+      "probed_bytes_initial": 298103,
+      "probed_bytes_roundtrip_verify": 1536,
+      "probed_bytes_total": 301175,
+      "probed_shards": 3,
+      "remote_total_bytes": 113646523896,
+      "repo_id": "Qwen/Qwen4-35B-A3B",
+      "roundtrip_verified_slices": 3,
+      "seed_bytes": 286,
+      "shard_records": [
+        {
+          "data_base_offset": 59192,
+          "etag_sha256": "8c5ace3c5652c72b",
+          "header_bytes": 59184,
+          "probed_tensors_in_shard": [
+            "model.language_model.embed_tokens.weight",
+            "model.language_model.layers.1.ple.norm_query.weight"
+          ],
+          "shard_filename": "model-00032-of-00033.safetensors",
+          "shard_id": 0,
+          "shard_role": "embed_or_attn_spine",
+          "shard_total_bytes": 3983571640,
+          "shard_uri": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/main/model-00032-of-00033.safetensors",
+          "tensor_count_in_shard": 447
+        },
+        {
+          "data_base_offset": 81472,
+          "etag_sha256": "13de4592fe63590a",
+          "header_bytes": 81464,
+          "probed_tensors_in_shard": [
+            "model.language_model.layers.0.mlp.gate.weight",
+            "model.language_model.layers.11.self_attn.indexer.k_layernorm.weight"
+          ],
+          "shard_filename": "model-00033-of-00033.safetensors",
+          "shard_id": 1,
+          "shard_role": "moe_router_gate_spine",
+          "shard_total_bytes": 1775812056,
+          "shard_uri": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/main/model-00033-of-00033.safetensors",
+          "tensor_count_in_shard": 617
+        },
+        {
+          "data_base_offset": 704,
+          "etag_sha256": "c45a271eecd5ce3e",
+          "header_bytes": 696,
+          "probed_tensors_in_shard": [
+            "model.language_model.layers.0.mlp.experts.down_proj",
+            "model.language_model.layers.1.mlp.experts.gate_up_proj"
+          ],
+          "shard_filename": "model-00012-of-00033.safetensors",
+          "shard_id": 2,
+          "shard_role": "moe_expert_mlp_residue",
+          "shard_total_bytes": 3758097088,
+          "shard_uri": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/main/model-00012-of-00033.safetensors",
+          "tensor_count_in_shard": 5
+        }
+      ],
+      "tier0_oracle_count": 3,
+      "tier1_spine_count": 3,
+      "total_shards": 33,
+      "total_tensors_in_model": 1466
+    }
+  ],
+  "receipt_sha256": "032dc431186bc9b1384f90f444629058f30231de4d90d3683a3f2bbfc5f61610",
+  "schema": "VLO_FRONTIER_MOE_MULTISHARD_RECEIPT_V1"
+}

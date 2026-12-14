@@ -1,0 +1,70 @@
+{
+  "gauge_group": "Z/8Z",
+  "k3_atomic_guard": true,
+  "modality": "AUDIO_WAV_PCM16_SIGNAL8",
+  "num_samples": 256,
+  "profile": "VDNA_LANG_PROFILE_C_MOTIF_CRN",
+  "regime_shift_sample": 129,
+  "regimes": {
+    "post_shift": {
+      "enzymes": [
+        {
+          "amplitude_q12": 8192,
+          "enzyme_id": "audio_post_mode_0",
+          "omega_mod8": 1,
+          "phi0_mod8": 0,
+          "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+        },
+        {
+          "amplitude_q12": 4096,
+          "enzyme_id": "audio_post_mode_1",
+          "omega_mod8": 2,
+          "phi0_mod8": 1,
+          "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+        },
+        {
+          "amplitude_q12": 4096,
+          "enzyme_id": "audio_post_mode_2",
+          "omega_mod8": 4,
+          "phi0_mod8": 0,
+          "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+        }
+      ],
+      "t_range": [
+        129,
+        255
+      ]
+    },
+    "pre_shift": {
+      "enzymes": [
+        {
+          "amplitude_q12": 8192,
+          "enzyme_id": "audio_pre_mode_0",
+          "omega_mod8": 1,
+          "phi0_mod8": 0,
+          "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+        },
+        {
+          "amplitude_q12": 4096,
+          "enzyme_id": "audio_pre_mode_1",
+          "omega_mod8": 2,
+          "phi0_mod8": 1,
+          "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+        },
+        {
+          "amplitude_q12": 4096,
+          "enzyme_id": "audio_pre_mode_2",
+          "omega_mod8": 3,
+          "phi0_mod8": 0,
+          "rule": "phase_next = (phase_cur + omega_mod8) & 7"
+        }
+      ],
+      "t_range": [
+        0,
+        128
+      ]
+    }
+  },
+  "sample_rate_hz": 8000,
+  "target_name": "acoustic_doppler_shift"
+}

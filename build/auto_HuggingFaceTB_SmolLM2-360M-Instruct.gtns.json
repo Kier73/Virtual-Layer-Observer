@@ -1,0 +1,140 @@
+{
+  "entries": [
+    {
+      "abs_end": 111612063,
+      "abs_start": 111611552,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "636a6083d9b6036d683c4f2f45ab70f22aef680235bc1f11378847a2cc07f4fb",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 14808,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 729687,
+        "unique_exp_count": 14,
+        "unique_hi_byte_ppm": 50781,
+        "unique_u16_ppm": 914062
+      },
+      "shape": [
+        960,
+        960
+      ],
+      "tensor_bytes": 1843200,
+      "tensor_name": "model.layers.0.self_attn.q_proj.weight"
+    },
+    {
+      "abs_end": 109154463,
+      "abs_start": 109153952,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "05e1f6dfa964bb34423d2523143066a7f82cfa53fc2405f3b2353b9328425633",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 16847,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 690234,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 46875,
+        "unique_u16_ppm": 949218
+      },
+      "shape": [
+        320,
+        960
+      ],
+      "tensor_bytes": 614400,
+      "tensor_name": "model.layers.0.self_attn.k_proj.weight"
+    },
+    {
+      "abs_end": 113455263,
+      "abs_start": 113454752,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "d3c14b2fd728c4d8dd5ae821ba384d106aa48c266e39b79e8343abfa52d672ac",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 16324,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 658202,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 42968,
+        "unique_u16_ppm": 886718
+      },
+      "shape": [
+        320,
+        960
+      ],
+      "tensor_bytes": 614400,
+      "tensor_name": "model.layers.0.self_attn.v_proj.weight"
+    },
+    {
+      "abs_end": 109768863,
+      "abs_start": 109768352,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "e4c291c9b1f4ee5f90ad9eabfb7cdf108bb0c9af99199bc4f8f3f99bc8817c09",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15580,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 662499,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 54687,
+        "unique_u16_ppm": 890625
+      },
+      "shape": [
+        960,
+        960
+      ],
+      "tensor_bytes": 1843200,
+      "tensor_name": "model.layers.0.self_attn.o_proj.weight"
+    },
+    {
+      "abs_end": 99322143,
+      "abs_start": 99321632,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "be06a686d9ea0fe0176172210da4ee27867c316ccff5e33958beec53b10e11f6",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 16423,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 667968,
+        "unique_exp_count": 11,
+        "unique_hi_byte_ppm": 42968,
+        "unique_u16_ppm": 906250
+      },
+      "shape": [
+        2560,
+        960
+      ],
+      "tensor_bytes": 4915200,
+      "tensor_name": "model.layers.0.mlp.gate_proj.weight"
+    },
+    {
+      "abs_end": 94406943,
+      "abs_start": 94406432,
+      "assigned_tier": "TIER_0_REMOTE_ORACLE",
+      "chunk_sha256": "21c173d448be39e81bf40eec67f9ba1e17cdebd25ecbd4ad5c52f60359422bef",
+      "dtype": "BF16",
+      "metrics": {
+        "adj_delta_mean_q0": 15904,
+        "sample_count": 256,
+        "shannon_wall_score_ppm": 632812,
+        "unique_exp_count": 9,
+        "unique_hi_byte_ppm": 35156,
+        "unique_u16_ppm": 914062
+      },
+      "shape": [
+        960,
+        2560
+      ],
+      "tensor_bytes": 4915200,
+      "tensor_name": "model.layers.0.mlp.down_proj.weight"
+    }
+  ],
+  "etag_sha256": "43dc1a597d08e061",
+  "format": "GTN_V2_2_HYBRID_AUTO_OBSERVED",
+  "remote_total_bytes": 723674912,
+  "seed_binary_bytes": 186,
+  "source_uri": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/main/model.safetensors",
+  "target_name": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "tensor_count_total": 290,
+  "tier0_oracle_count": 6,
+  "tier1_spine_count": 0,
+  "total_params": 361821120
+}

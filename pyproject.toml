@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vl-observer"
+version = "0.5.0"
+description = "Virtual Layer Observer — Zero-Float Active Observing-and-Translating Interpreter for The Virtual Layer"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Kier73", email = "kier73research@gmail.com" }
+]
+dependencies = []
+
+[project.scripts]
+vl-obs = "vl_observer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vl_observer*"]
