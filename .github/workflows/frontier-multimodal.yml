@@ -1,0 +1,105 @@
+name: Frontier multimodal observer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/frontier-multimodal.yml"
+      - "frontier_multimodal/**"
+      - "vl_observer/**"
+  pull_request:
+    paths:
+      - ".github/workflows/frontier-multimodal.yml"
+      - "frontier_multimodal/**"
+      - "vl_observer/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontier-multimodal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify native CPU toolchain
+        run: |
+          gcc --version
+          objdump --version
+      - name: Run exact integer audio and video observer
+        run: python frontier_multimodal/multimodal_stream_observer.py
+      - name: Verify multimodal evidence receipt
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("frontier_multimodal/frontier_multimodal_receipt.json")
+          receipt = json.loads(path.read_text(encoding="utf-8"))
+          audio = receipt["audio_wav_pcm_stream"]
+          video = receipt["video_rgb24_stream"]
+          audit = receipt["day0_savce_zero_float_audit"]
+          checks = {
+              "overall_certified": receipt.get("overall_status") == "CERTIFIED",
+              "audio_certified": audio.get("capsule", {}).get("status") == "CERTIFIED",
+              "video_certified": video.get("capsule", {}).get("status") == "CERTIFIED",
+              "audio_shift_exact": audio.get("detected_shift_t") == audio.get("ground_truth_shift_t"),
+              "video_shift_exact": video.get("detected_shift_t") == video.get("ground_truth_shift_t"),
+              "audio_zero_parity_drift": audio.get("capsule", {}).get("parity_lsb_drift") == 0,
+              "video_zero_parity_drift": video.get("capsule", {}).get("parity_lsb_drift") == 0,
+              "audio_sheaf_resolved": audio.get("sheaf_h1_after_relift", {}).get("status") == "RESOLVED",
+              "video_sheaf_resolved": video.get("sheaf_h1_after_relift", {}).get("status") == "RESOLVED",
+              "sparse_video_probe": video.get("probe_fraction_ppm", 1_000_000) <= 50_000,
+              "zero_float_audit": (
+                  audit.get("contains_float") is False
+                  and audit.get("ast_float_violations") == 0
+                  and audit.get("audio_so_fp_compute_count") == 0
+                  and audit.get("video_so_fp_compute_count") == 0
+              ),
+          }
+          for name, passed in checks.items():
+              print(f"{name}: {'PASS' if passed else 'FAIL'}")
+          if not all(checks.values()):
+              raise SystemExit("frontier multimodal evidence did not satisfy certification checks")
+          print(json.dumps({
+              "audio": {
+                  "detected_shift_t": audio["detected_shift_t"],
+                  "sample_rate_hz": audio["sample_rate_hz"],
+                  "samples": audio["num_samples"],
+                  "parity_lsb_drift": audio["capsule"]["parity_lsb_drift"],
+              },
+              "video": {
+                  "detected_shift_t": video["detected_shift_t"],
+                  "frames": video["frames"],
+                  "probe_fraction_ppm": video["probe_fraction_ppm"],
+                  "parity_lsb_drift": video["capsule"]["parity_lsb_drift"],
+              },
+              "checks": checks,
+          }, sort_keys=True, indent=2))
+          PY
+      - name: Preserve audio, video, observer and native twin evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontier-multimodal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            frontier_multimodal/frontier_multimodal_receipt.json
+            frontier_multimodal/acoustic_doppler_shift.wav
+            frontier_multimodal/optical_grating_32x32x48.rgb24
+            frontier_multimodal/vlo_audio_twin.c
+            frontier_multimodal/vlo_audio_twin.v
+            frontier_multimodal/vlo_audio_twin_crn.json
+            frontier_multimodal/vlo_video_twin.c
+            frontier_multimodal/vlo_video_twin.v
+            frontier_multimodal/vlo_video_twin_crn.json
+          if-no-files-found: error
+          retention-days: 30
