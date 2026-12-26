@@ -36,6 +36,8 @@ jobs:
         run: |
           gcc --version
           objdump --version
+      - name: Test parameterized audio and video observer variants
+        run: python -m unittest frontier_multimodal.test_parameterized_observer -v
       - name: Run exact integer audio and video observer
         run: python frontier_multimodal/multimodal_stream_observer.py
       - name: Verify multimodal evidence receipt
