@@ -119,6 +119,7 @@ def generate_acoustic_doppler_wav(
     wav_path: str,
     *,
     shift_t: int = 129,
+    pre_omega_mod8: int = 3,
     post_omega_mod8: int = 4,
 ) -> Dict[str, Any]:
     """Generate a parameterized 8 kHz, 256-sample PCM Signal8 mode transition."""
@@ -126,15 +127,24 @@ def generate_acoustic_doppler_wav(
     num_samples = 256
     if type(shift_t) is not int or not 16 <= shift_t <= num_samples - 8 or shift_t % 8 == 0:
         raise ValueError("audio shift_t must be in [16, 248] and nonzero modulo 8")
-    if type(post_omega_mod8) is not int or not 0 <= post_omega_mod8 < 8 or post_omega_mod8 == 3:
-        raise ValueError("post_omega_mod8 must be a distinct element of Z/8Z")
+    if (
+        type(pre_omega_mod8) is not int
+        or type(post_omega_mod8) is not int
+        or pre_omega_mod8 not in (3, 4)
+        or post_omega_mod8 not in (3, 4)
+        or pre_omega_mod8 == post_omega_mod8
+    ):
+        raise ValueError(
+            "pre_omega_mod8 and post_omega_mod8 must be distinct canonical modes in {3, 4}; "
+            "modes 1 and 2 are already occupied by the other harmonics"
+        )
 
     # 3-harmonic Signal8 wavefield: (omega_mod8, phi0_mod8, amplitude_q12).
     # Only the third mode's frequency changes; amplitudes and phase origins remain fixed.
     pre_modes = [
         (1, 0, 8192),
         (2, 1, 4096),
-        (3, 0, 4096),
+        (pre_omega_mod8, 0, 4096),
     ]
     post_modes = [
         (1, 0, 8192),
@@ -421,12 +431,16 @@ def run_audio_wav_stream_pipeline(
     out_dir: str,
     *,
     shift_t: int = 129,
+    pre_omega_mod8: int = 3,
     post_omega_mod8: int = 4,
 ) -> Dict[str, Any]:
     """Execute a parameterized audio observation, H^1 shift detection, re-lift and twin emission."""
     wav_path = os.path.join(out_dir, "acoustic_doppler_shift.wav")
     gen_meta = generate_acoustic_doppler_wav(
-        wav_path, shift_t=shift_t, post_omega_mod8=post_omega_mod8
+        wav_path,
+        shift_t=shift_t,
+        pre_omega_mod8=pre_omega_mod8,
+        post_omega_mod8=post_omega_mod8,
     )
     parsed = parse_wav_pcm_pure_integer(wav_path)
     samples = parsed["samples"]

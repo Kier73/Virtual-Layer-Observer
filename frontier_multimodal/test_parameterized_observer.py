@@ -12,17 +12,19 @@ from frontier_multimodal.multimodal_stream_observer import (
 
 
 class ParameterizedMultimodalObserverTests(unittest.TestCase):
-    def test_audio_observer_detects_nondefault_shift_and_frequency(self):
+    def test_audio_observer_detects_nondefault_shift_and_alternate_frequency_pair(self):
         with tempfile.TemporaryDirectory() as directory:
             result = run_audio_wav_stream_pipeline(
                 directory,
                 shift_t=65,
-                post_omega_mod8=4,
+                pre_omega_mod8=4,
+                post_omega_mod8=3,
             )
         self.assertEqual(result["ground_truth_shift_t"], 65)
         self.assertEqual(result["detected_shift_t"], 65)
         self.assertEqual(result["detection_lag"], 0)
-        self.assertEqual(result["lifted_post_modes"][2]["omega_mod8"], 4)
+        self.assertEqual(result["lifted_pre_modes"][2]["omega_mod8"], 4)
+        self.assertEqual(result["lifted_post_modes"][2]["omega_mod8"], 3)
         self.assertEqual(result["capsule"].parity_lsb_drift, 0)
         self.assertEqual(result["sheaf_h1_after_relift"]["status"], "RESOLVED")
 
@@ -56,6 +58,17 @@ class ParameterizedMultimodalObserverTests(unittest.TestCase):
                     shift_t=128,
                     post_omega_mod8=4,
                 )
+
+    def test_audio_generator_rejects_aliased_or_noncanonical_frequency_modes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for pre, post in ((3, 3), (3, 6), (4, 4), (1, 4)):
+                with self.subTest(pre=pre, post=post):
+                    with self.assertRaises(ValueError):
+                        generate_acoustic_doppler_wav(
+                            f"{directory}/invalid-{pre}-{post}.wav",
+                            pre_omega_mod8=pre,
+                            post_omega_mod8=post,
+                        )
 
     def test_video_generator_rejects_unobservable_phase_transition(self):
         with tempfile.TemporaryDirectory() as directory:
