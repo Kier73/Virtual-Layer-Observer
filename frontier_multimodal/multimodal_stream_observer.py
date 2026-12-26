@@ -115,14 +115,22 @@ def decode_signal8_phase_from_rgb24(r: int, g: int, b: int) -> int:
 # STREAM 1: LIVE AUDIO WAV PCM STREAM (DOPPLER SHIFT AT t = 129)
 # ============================================================================
 
-def generate_acoustic_doppler_wav(wav_path: str) -> Dict[str, Any]:
-    """Generate real 16-bit PCM WAV (8 kHz, 256 samples) with Doppler shift at t = 129."""
+def generate_acoustic_doppler_wav(
+    wav_path: str,
+    *,
+    shift_t: int = 129,
+    post_omega_mod8: int = 4,
+) -> Dict[str, Any]:
+    """Generate a parameterized 8 kHz, 256-sample PCM Signal8 mode transition."""
     sample_rate = 8000
     num_samples = 256
-    shift_t = 129  # Non-multiple of 8 (129 mod 8 == 1) -> immediate lag == 0 divergence
+    if type(shift_t) is not int or not 16 <= shift_t <= num_samples - 8 or shift_t % 8 == 0:
+        raise ValueError("audio shift_t must be in [16, 248] and nonzero modulo 8")
+    if type(post_omega_mod8) is not int or not 0 <= post_omega_mod8 < 8 or post_omega_mod8 == 3:
+        raise ValueError("post_omega_mod8 must be a distinct element of Z/8Z")
 
-    # 3-harmonic Signal8 wavefield: (omega_mod8, phi0_mod8, amplitude_q12)
-    # Mode 2 shifts omega: 3 -> 4 at t = 129 (phase continuous at t = 128 since 128 % 8 == 0)
+    # 3-harmonic Signal8 wavefield: (omega_mod8, phi0_mod8, amplitude_q12).
+    # Only the third mode's frequency changes; amplitudes and phase origins remain fixed.
     pre_modes = [
         (1, 0, 8192),
         (2, 1, 4096),
@@ -131,7 +139,7 @@ def generate_acoustic_doppler_wav(wav_path: str) -> Dict[str, Any]:
     post_modes = [
         (1, 0, 8192),
         (2, 1, 4096),
-        (4, 0, 4096),
+        (post_omega_mod8, 0, 4096),
     ]
 
     pcm_samples: List[int] = []
@@ -409,10 +417,17 @@ def predict_audio_sample(modes: List[Dict[str, int]], t: int) -> int:
     return acc
 
 
-def run_audio_wav_stream_pipeline(out_dir: str) -> Dict[str, Any]:
-    """Execute end-to-end live Audio WAV PCM observation, H^1 shift detection, re-lift & twin emission."""
+def run_audio_wav_stream_pipeline(
+    out_dir: str,
+    *,
+    shift_t: int = 129,
+    post_omega_mod8: int = 4,
+) -> Dict[str, Any]:
+    """Execute a parameterized audio observation, H^1 shift detection, re-lift and twin emission."""
     wav_path = os.path.join(out_dir, "acoustic_doppler_shift.wav")
-    gen_meta = generate_acoustic_doppler_wav(wav_path)
+    gen_meta = generate_acoustic_doppler_wav(
+        wav_path, shift_t=shift_t, post_omega_mod8=post_omega_mod8
+    )
     parsed = parse_wav_pcm_pure_integer(wav_path)
     samples = parsed["samples"]
     num_samples = parsed["num_samples"]
@@ -709,18 +724,29 @@ void vlo_audio_synth_pcm_bytes(int32_t n_samples, uint8_t *out_bytes) {{
 # STREAM 2: LIVE VIDEO RGB24 MULTI-FRAME STREAM (VELOCITY SHIFT AT t = 25)
 # ============================================================================
 
-def generate_optical_grating_rgb24(rgb_path: str) -> Dict[str, Any]:
-    """Generate real raw RGB24 multi-frame video (48 frames of 32x32 = 147,456 bytes)."""
+def generate_optical_grating_rgb24(
+    rgb_path: str,
+    *,
+    shift_t: int = 25,
+    kx: int = 1,
+    ky: int = 2,
+    omega_pre: int = 1,
+    omega_post: int = 3,
+    phi0: int = 0,
+) -> Dict[str, Any]:
+    """Generate a parameterized 48-frame 32x32 RGB24 Signal8 optical grating."""
     num_frames = 48
     height = 32
     width = 32
-    shift_t = 25  # 25 mod 8 == 1 -> immediate lag == 0 divergence; continuous at t=24 (24 % 8 == 0)
-
-    kx = 1
-    ky = 2
-    omega_pre = 1
-    omega_post = 3
-    phi0 = 0
+    values = (kx, ky, omega_pre, omega_post, phi0)
+    if any(type(value) is not int or not 0 <= value < 8 for value in values):
+        raise ValueError("video phase-law parameters must be elements of Z/8Z")
+    if omega_pre == omega_post:
+        raise ValueError("video temporal frequency must change")
+    if type(shift_t) is not int or not 8 <= shift_t <= num_frames - 2 or shift_t % 8 == 0:
+        raise ValueError("video shift_t must be in [8, 46] and nonzero modulo 8")
+    if ((omega_post - omega_pre) * shift_t) & 7 == 0:
+        raise ValueError("video transition must create a detectable phase divergence")
 
     buf = bytearray(num_frames * height * width * 3)
     idx = 0
@@ -764,10 +790,27 @@ def probe_rgb24_pixel(f_handle: Any, width: int, height: int, t: int, x: int, y:
     return offset, (b[0], b[1], b[2])
 
 
-def run_video_rgb24_stream_pipeline(out_dir: str) -> Dict[str, Any]:
-    """Execute end-to-end sparse RGB24 video probing, H^1 shift detection, re-lift & C11 synthesis."""
+def run_video_rgb24_stream_pipeline(
+    out_dir: str,
+    *,
+    shift_t: int = 25,
+    kx: int = 1,
+    ky: int = 2,
+    omega_pre: int = 1,
+    omega_post: int = 3,
+    phi0: int = 0,
+) -> Dict[str, Any]:
+    """Execute parameterized sparse RGB24 probing, H^1 shift detection, re-lift and C11 synthesis."""
     rgb_path = os.path.join(out_dir, "optical_grating_32x32x48.rgb24")
-    gen_meta = generate_optical_grating_rgb24(rgb_path)
+    gen_meta = generate_optical_grating_rgb24(
+        rgb_path,
+        shift_t=shift_t,
+        kx=kx,
+        ky=ky,
+        omega_pre=omega_pre,
+        omega_post=omega_post,
+        phi0=phi0,
+    )
     num_frames = gen_meta["num_frames"]
     height = gen_meta["height"]
     width = gen_meta["width"]
