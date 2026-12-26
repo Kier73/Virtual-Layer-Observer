@@ -17,12 +17,12 @@ class ParameterizedMultimodalObserverTests(unittest.TestCase):
             result = run_audio_wav_stream_pipeline(
                 directory,
                 shift_t=65,
-                post_omega_mod8=6,
+                post_omega_mod8=4,
             )
         self.assertEqual(result["ground_truth_shift_t"], 65)
         self.assertEqual(result["detected_shift_t"], 65)
         self.assertEqual(result["detection_lag"], 0)
-        self.assertEqual(result["lifted_post_modes"][2]["omega_mod8"], 6)
+        self.assertEqual(result["lifted_post_modes"][2]["omega_mod8"], 4)
         self.assertEqual(result["capsule"].parity_lsb_drift, 0)
         self.assertEqual(result["sheaf_h1_after_relift"]["status"], "RESOLVED")
 
