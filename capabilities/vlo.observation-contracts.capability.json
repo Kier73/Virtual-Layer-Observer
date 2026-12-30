@@ -41,37 +41,63 @@
   "input_contract": {
     "additional_properties": false,
     "field_types": {
-      "payload_bytes": "int",
-      "payload_sha256": "str",
-      "source_id": "str"
+      "metadata": "dict",
+      "modality": "str",
+      "packets": "list",
+      "probed_bytes": "int",
+      "remote_total_bytes": "int",
+      "source_uri": "str",
+      "target_name": "str",
+      "trace_id": "str"
     },
     "media_type": "application/json",
     "properties": {
-      "payload_bytes": {
-        "type": "integer"
+      "metadata": {
+        "type": "object"
       },
-      "payload_sha256": {
+      "modality": {
         "type": "string"
       },
-      "source_id": {
+      "packets": {
+        "type": "array"
+      },
+      "probed_bytes": {
+        "type": "integer"
+      },
+      "remote_total_bytes": {
+        "type": "integer"
+      },
+      "source_uri": {
+        "type": "string"
+      },
+      "target_name": {
+        "type": "string"
+      },
+      "trace_id": {
         "type": "string"
       }
     },
     "required": [
-      "source_id",
-      "payload_sha256",
-      "payload_bytes"
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes"
     ],
     "required_fields": [
-      "source_id",
-      "payload_sha256",
-      "payload_bytes"
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes"
     ],
     "required_invariants": [
-      "content_addressed",
-      "bounded"
+      "bounded",
+      "content_addressed"
     ],
-    "schema": "vl.observation.sample.v1",
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "intention": {
@@ -98,38 +124,87 @@
   "output_contract": {
     "additional_properties": false,
     "field_types": {
-      "observation_count": "int",
+      "metadata": "dict",
+      "modality": "str",
+      "packet_count": "int",
+      "packets": "list",
       "probe_fraction_ppm": "int",
-      "trace_digest": "str"
+      "probed_bytes": "int",
+      "provenance_hash": "str",
+      "remote_total_bytes": "int",
+      "source_uri": "str",
+      "target_name": "str",
+      "trace_id": "str"
     },
     "guaranteed_invariants": [
       "deterministic",
+      "bounded",
       "zero_float",
       "content_addressed"
     ],
     "media_type": "application/json",
     "properties": {
-      "observation_count": {
+      "metadata": {
+        "type": "object"
+      },
+      "modality": {
+        "type": "string"
+      },
+      "packet_count": {
         "type": "integer"
+      },
+      "packets": {
+        "type": "array"
       },
       "probe_fraction_ppm": {
         "type": "integer"
       },
-      "trace_digest": {
+      "probed_bytes": {
+        "type": "integer"
+      },
+      "provenance_hash": {
+        "type": "string"
+      },
+      "remote_total_bytes": {
+        "type": "integer"
+      },
+      "source_uri": {
+        "type": "string"
+      },
+      "target_name": {
+        "type": "string"
+      },
+      "trace_id": {
         "type": "string"
       }
     },
     "provided_fields": [
-      "trace_digest",
-      "observation_count",
-      "probe_fraction_ppm"
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes",
+      "probe_fraction_ppm",
+      "packet_count",
+      "provenance_hash",
+      "metadata",
+      "packets"
     ],
     "required": [
-      "trace_digest",
-      "observation_count",
-      "probe_fraction_ppm"
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes",
+      "probe_fraction_ppm",
+      "packet_count",
+      "provenance_hash",
+      "metadata",
+      "packets"
     ],
-    "schema": "vl.observation.trace.v1",
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "provenance": {
@@ -137,7 +212,7 @@
     "created_at": "2026-12-30T03:34:42.740Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "3e910b43c3cc4fdd43f7aab0b2273d19ba2034498437f834d98c2dd591d9a66d",
+    "envelope_sha256": "3c0c8244c70fb2e9a56169c02a34aad639f941e8d2972873597cbce94bbe11dd",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/Virtual-Layer-Observer",
