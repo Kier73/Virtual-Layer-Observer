@@ -1,0 +1,246 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux",
+      "windows",
+      "darwin"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": true
+  },
+  "dependencies": [
+    {
+      "identity": "vlo.observation-contracts",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "intelligent-emulation.adaptive-interpreter-generator",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vl_observer.probe_adapter:build_probe_request",
+      "id": "observation-to-interpreter-probe-adapter",
+      "kind": "python_callable",
+      "name": "observation-to-interpreter-probe-adapter",
+      "path": "vl_observer/probe_adapter.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "a499ff435e89257b90a3e9ac9653314f7bef7421c2a3269c79cdf0da3c485b86",
+      "size_bytes": 7445
+    }
+  ],
+  "identity": "vlo.observation-to-interpreter-probe-adapter",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "max_probe_bytes": "int",
+      "metadata": "dict",
+      "modality": "str",
+      "packet_count": "int",
+      "packets": "list",
+      "probe_fraction_ppm": "int",
+      "probed_bytes": "int",
+      "provenance_hash": "str",
+      "remote_total_bytes": "int",
+      "source_uri": "str",
+      "system": "str",
+      "target_name": "str",
+      "trace_id": "str"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "max_probe_bytes": {
+        "type": "integer"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "modality": {
+        "type": "string"
+      },
+      "packet_count": {
+        "type": "integer"
+      },
+      "packets": {
+        "type": "array"
+      },
+      "probe_fraction_ppm": {
+        "type": "integer"
+      },
+      "probed_bytes": {
+        "type": "integer"
+      },
+      "provenance_hash": {
+        "type": "string"
+      },
+      "remote_total_bytes": {
+        "type": "integer"
+      },
+      "source_uri": {
+        "type": "string"
+      },
+      "system": {
+        "enum": [
+          "all",
+          "hidden_mode_protocol",
+          "unknown_isa",
+          "stream_checksum"
+        ],
+        "type": "string"
+      },
+      "target_name": {
+        "type": "string"
+      },
+      "trace_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes",
+      "probe_fraction_ppm",
+      "packet_count",
+      "provenance_hash",
+      "metadata",
+      "packets"
+    ],
+    "required_fields": [
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes",
+      "probe_fraction_ppm",
+      "packet_count",
+      "provenance_hash",
+      "metadata",
+      "packets"
+    ],
+    "required_invariants": [
+      "deterministic",
+      "bounded",
+      "zero_float",
+      "content_addressed"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "intention": "Translate verified structural observations into bounded Intelligent-Emulation probe requests while retaining relational sidecar context and discarding raw packet payloads.",
+  "invariants": [
+    "deterministic",
+    "bounded",
+    "fail_closed",
+    "zero_float",
+    "content_addressed",
+    "raw_payload_discarded"
+  ],
+  "output_contract": {
+    "additional_properties": true,
+    "field_types": {
+      "max_probe_bytes": "int",
+      "probe_context": "dict",
+      "system": "str"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "bounded",
+      "zero_float",
+      "content_addressed",
+      "raw_payload_discarded"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "max_probe_bytes": {
+        "type": "integer"
+      },
+      "probe_context": {
+        "type": "object"
+      },
+      "system": {
+        "enum": [
+          "all",
+          "hidden_mode_protocol",
+          "unknown_isa",
+          "stream_checksum"
+        ],
+        "type": "string"
+      }
+    },
+    "provided_fields": [
+      "system",
+      "probe_context",
+      "max_probe_bytes"
+    ],
+    "required": [
+      "system",
+      "probe_context",
+      "max_probe_bytes"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:47:21.356Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "eef1681a6429a26eb21b2d84a2f21755235ffbbfae0d01f43e55eeddcd9ba329",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/Virtual-Layer-Observer",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
+    "max_memory_bytes": 33554432,
+    "max_memory_mb": 32,
+    "max_time_ms": 5000,
+    "max_wall_seconds": 5,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/Virtual-Layer-Observer",
+  "source_revision": "6341ff1e956c37e74fa49cdd3ed9924afc1b7bd3",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "60bfa7f9bec1b35479ad010da3138f4128e64b8328cb616dfd3e2d6157aec435",
+    "evidence_record": {
+      "artifact_path": "vl_observer/probe_adapter.py",
+      "artifact_sha256": "a499ff435e89257b90a3e9ac9653314f7bef7421c2a3269c79cdf0da3c485b86",
+      "repository": "Kier73/Virtual-Layer-Observer",
+      "source_revision": "6341ff1e956c37e74fa49cdd3ed9924afc1b7bd3",
+      "test_suite": "tests/test_probe_adapter.py",
+      "test_suite_sha256": "64f6b17553836728ae1f86bf3caacf2f190585fdbacf44fd955363bcded72fde",
+      "verification_source": "pull-request-ci"
+    },
+    "evidence_sha256": "60bfa7f9bec1b35479ad010da3138f4128e64b8328cb616dfd3e2d6157aec435",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/test_probe_adapter.py",
+      "observation trace provenance recomputation",
+      "relational packet projection",
+      "bounded interpreter-system selection"
+    ],
+    "verifier": "pytest and canonical strict capability resolver (PR gate)"
+  },
+  "version": "1.0.0"
+}

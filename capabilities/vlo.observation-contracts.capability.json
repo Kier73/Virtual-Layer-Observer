@@ -1,0 +1,251 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux",
+      "windows",
+      "darwin"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": true
+  },
+  "dependencies": [
+    {
+      "identity": "intelligent-emulation.adaptive-interpreter-generator",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "vl.rup-verifier",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vl_observer.contracts:ObservationTrace",
+      "id": "observation-contracts",
+      "kind": "python_callable",
+      "name": "observation-contracts",
+      "path": "vl_observer/contracts.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "c9cb11a729ead3f7aa780b46b3343b19ba0141cfb8ec4a0d835f0196792720eb",
+      "size_bytes": 7369
+    }
+  ],
+  "identity": "vlo.observation-contracts",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "metadata": "dict",
+      "modality": "str",
+      "packets": "list",
+      "probed_bytes": "int",
+      "remote_total_bytes": "int",
+      "source_uri": "str",
+      "target_name": "str",
+      "trace_id": "str"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "metadata": {
+        "type": "object"
+      },
+      "modality": {
+        "type": "string"
+      },
+      "packets": {
+        "type": "array"
+      },
+      "probed_bytes": {
+        "type": "integer"
+      },
+      "remote_total_bytes": {
+        "type": "integer"
+      },
+      "source_uri": {
+        "type": "string"
+      },
+      "target_name": {
+        "type": "string"
+      },
+      "trace_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes"
+    ],
+    "required_fields": [
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes"
+    ],
+    "required_invariants": [
+      "bounded",
+      "content_addressed"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "intention": "Validate structural observation packets and emit content-addressed observation traces. Domain: structural-observation. Operations: validate-observation, hash-observation, emit-trace. Tags: peer-export, strict-envelope, structural-observation.",
+  "invariants": [
+    "deterministic",
+    "fail_closed",
+    "zero_float",
+    "content_addressed",
+    "bounded"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "metadata": "dict",
+      "modality": "str",
+      "packet_count": "int",
+      "packets": "list",
+      "probe_fraction_ppm": "int",
+      "probed_bytes": "int",
+      "provenance_hash": "str",
+      "remote_total_bytes": "int",
+      "source_uri": "str",
+      "target_name": "str",
+      "trace_id": "str"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "bounded",
+      "zero_float",
+      "content_addressed"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "metadata": {
+        "type": "object"
+      },
+      "modality": {
+        "type": "string"
+      },
+      "packet_count": {
+        "type": "integer"
+      },
+      "packets": {
+        "type": "array"
+      },
+      "probe_fraction_ppm": {
+        "type": "integer"
+      },
+      "probed_bytes": {
+        "type": "integer"
+      },
+      "provenance_hash": {
+        "type": "string"
+      },
+      "remote_total_bytes": {
+        "type": "integer"
+      },
+      "source_uri": {
+        "type": "string"
+      },
+      "target_name": {
+        "type": "string"
+      },
+      "trace_id": {
+        "type": "string"
+      }
+    },
+    "provided_fields": [
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes",
+      "probe_fraction_ppm",
+      "packet_count",
+      "provenance_hash",
+      "metadata",
+      "packets"
+    ],
+    "required": [
+      "trace_id",
+      "modality",
+      "target_name",
+      "source_uri",
+      "remote_total_bytes",
+      "probed_bytes",
+      "probe_fraction_ppm",
+      "packet_count",
+      "provenance_hash",
+      "metadata",
+      "packets"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:34:42.740Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "e851e6c77fed0a4abf0b2ca4458e9bad9a5280dd477d49f83b4b7a0cc55d2512",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/Virtual-Layer-Observer",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
+    "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "max_wall_seconds": 30,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/Virtual-Layer-Observer",
+  "source_revision": "96e3b9a45fb15dd092791a57a6c6af9b7ced4e15",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "2d27ee2e25f26cf49ecd42130d1e3eb3d51924a12d5c3fa57cf93d16f07d62f1",
+    "evidence_record": {
+      "artifact_path": "vl_observer/contracts.py",
+      "artifact_sha256": "c9cb11a729ead3f7aa780b46b3343b19ba0141cfb8ec4a0d835f0196792720eb",
+      "job_id": 160867002915,
+      "repository": "Kier73/Virtual-Layer-Observer",
+      "source_revision": "96e3b9a45fb15dd092791a57a6c6af9b7ced4e15",
+      "test_suite": "tests/test_contracts_abi.py",
+      "test_suite_sha256": "e32352bb28067fdf89d78cfb9979645a518de272f9a189715acd59537d03fa89",
+      "workflow_conclusion": "success",
+      "workflow_log_sha256": "fd99cb4d270e260a7283d326f1f05803ad4aabf7ee1bfaf89108e2ab3e2bb0ec",
+      "workflow_run_id": 52027873177
+    },
+    "evidence_sha256": "2d27ee2e25f26cf49ecd42130d1e3eb3d51924a12d5c3fa57cf93d16f07d62f1",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/test_contracts_abi.py",
+      "run:52027873177:success"
+    ],
+    "verifier": "GitHub Actions",
+    "workflow_run_id": 52027873177,
+    "workflow_url": "https://github.com/Kier73/Virtual-Layer-Observer/actions/runs/52027873177"
+  },
+  "version": "1.0.0"
+}
