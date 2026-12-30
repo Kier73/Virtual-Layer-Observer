@@ -138,22 +138,7 @@
     "schema": "vl.contract.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "observation-to-interpreter-adaptation",
-    "goal": "Convert a verified structural observation trace into a bounded interpreter black-box probe request while retaining relational sidecar context and discarding raw packet payloads.",
-    "operations": [
-      "verify-trace-provenance",
-      "project-packet-relations",
-      "select-interpreter-system",
-      "bound-probe-bytes"
-    ],
-    "tags": [
-      "typed-adapter",
-      "lossless-relational-context",
-      "zero-float",
-      "raw-payload-discard"
-    ]
-  },
+  "intention": "Translate verified structural observations into bounded Intelligent-Emulation probe requests while retaining relational sidecar context and discarding raw packet payloads.",
   "invariants": [
     "deterministic",
     "bounded",
@@ -212,7 +197,7 @@
     "created_at": "2026-12-30T03:47:21.356Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "fa21cdd69bb28aa3077ec2a797935b66552d4fc63689336e0492179b7271c8b3",
+    "envelope_sha256": "eef1681a6429a26eb21b2d84a2f21755235ffbbfae0d01f43e55eeddcd9ba329",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/Virtual-Layer-Observer",
