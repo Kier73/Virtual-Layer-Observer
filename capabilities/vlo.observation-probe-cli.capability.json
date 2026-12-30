@@ -1,0 +1,189 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "linux",
+      "windows",
+      "darwin"
+    ],
+    "protocol_version": "vl.capability-envelope.v1",
+    "python": ">=3.11,<3.14",
+    "python_min": "3.11",
+    "zero_float_wire": true
+  },
+  "dependencies": [
+    {
+      "identity": "filevisor.range-bus-session",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    },
+    {
+      "identity": "intelligent-emulation.adaptive-interpreter-generator",
+      "optional": false,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vl_observer.cli:main",
+      "id": "observation-probe-cli",
+      "kind": "python_callable",
+      "name": "observation-probe-cli",
+      "path": "vl_observer/cli.py",
+      "pythonpath": [
+        "."
+      ],
+      "sha256": "22d051eaf86eefdf1817b318d1b4440e29f5ac6f43b019ec354953d122f9be23",
+      "size_bytes": 1692
+    }
+  ],
+  "identity": "vlo.observation-probe-cli",
+  "input_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "observation_count": "int",
+      "probe_fraction_ppm": "int",
+      "trace_digest": "str"
+    },
+    "media_type": "application/json",
+    "properties": {
+      "observation_count": {
+        "type": "integer"
+      },
+      "probe_fraction_ppm": {
+        "type": "integer"
+      },
+      "trace_digest": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "trace_digest",
+      "observation_count",
+      "probe_fraction_ppm"
+    ],
+    "required_fields": [
+      "trace_digest",
+      "observation_count",
+      "probe_fraction_ppm"
+    ],
+    "required_invariants": [
+      "content_addressed",
+      "bounded"
+    ],
+    "schema": "vl.observation.trace.v1",
+    "type": "object"
+  },
+  "intention": {
+    "domain": "observation-probe",
+    "goal": "Drive bounded observation and probe workflows from validated structural traces.",
+    "operations": [
+      "load-trace",
+      "schedule-probe",
+      "emit-hypothesis"
+    ],
+    "tags": [
+      "peer-export",
+      "strict-envelope",
+      "structural-observation"
+    ]
+  },
+  "invariants": [
+    "deterministic",
+    "fail_closed",
+    "zero_float",
+    "content_addressed",
+    "bounded"
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "field_types": {
+      "evidence_digest": "str",
+      "hypothesis_id": "str",
+      "status": "str"
+    },
+    "guaranteed_invariants": [
+      "deterministic",
+      "fail_closed",
+      "content_addressed"
+    ],
+    "media_type": "application/json",
+    "properties": {
+      "evidence_digest": {
+        "type": "string"
+      },
+      "hypothesis_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      }
+    },
+    "provided_fields": [
+      "hypothesis_id",
+      "evidence_digest",
+      "status"
+    ],
+    "required": [
+      "hypothesis_id",
+      "evidence_digest",
+      "status"
+    ],
+    "schema": "vl.structural.hypothesis.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73",
+    "created_at": "2026-12-30T03:34:42.740Z",
+    "created_by": "Kier73 capability mesh",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "4519e3309e61bf53e986a1672214e0f2d7617415ac40ea985bdcb7d7acf5350f",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "producer": "Kier73/Virtual-Layer-Observer",
+    "supersedes": null
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "external_packages": [],
+    "max_bytes_transferred": 1048576,
+    "max_memory_bytes": 67108864,
+    "max_memory_mb": 64,
+    "max_time_ms": 30000,
+    "max_wall_seconds": 30,
+    "network_required": false,
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Kier73/Virtual-Layer-Observer",
+  "source_revision": "96e3b9a45fb15dd092791a57a6c6af9b7ced4e15",
+  "verification_evidence": {
+    "checks_passed": 1,
+    "evidence_digest": "35efc703cc0ceca8ab3c39c0d04f44e59ed2e5d8f9683eabeb364c48a8af0270",
+    "evidence_record": {
+      "artifact_path": "vl_observer/cli.py",
+      "artifact_sha256": "22d051eaf86eefdf1817b318d1b4440e29f5ac6f43b019ec354953d122f9be23",
+      "job_id": 160867002915,
+      "repository": "Kier73/Virtual-Layer-Observer",
+      "source_revision": "96e3b9a45fb15dd092791a57a6c6af9b7ced4e15",
+      "test_suite": "tests/run_ci_suite.py",
+      "test_suite_sha256": "32758e8de1e44066436c8f003ea88706beee844432b636aabb41ab135ac24ef8",
+      "workflow_conclusion": "success",
+      "workflow_log_sha256": "fd99cb4d270e260a7283d326f1f05803ad4aabf7ee1bfaf89108e2ab3e2bb0ec",
+      "workflow_run_id": 52027873177
+    },
+    "evidence_sha256": "35efc703cc0ceca8ab3c39c0d04f44e59ed2e5d8f9683eabeb364c48a8af0270",
+    "failed_count": 0,
+    "passed": true,
+    "status": "VERIFIED",
+    "test_vectors": [
+      "tests/run_ci_suite.py",
+      "run:52027873177:success"
+    ],
+    "verifier": "GitHub Actions",
+    "workflow_run_id": 52027873177,
+    "workflow_url": "https://github.com/Kier73/Virtual-Layer-Observer/actions/runs/52027873177"
+  },
+  "version": "1.0.0"
+}
