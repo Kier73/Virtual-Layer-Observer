@@ -1,4 +1,3 @@
-import hashlib
 import struct
 
 import pytest
@@ -40,6 +39,7 @@ def test_observation_trace_maps_to_interpreter_probe_without_raw_payload():
     assert result["system"] == "unknown_isa"
     context = result["probe_context"]
     assert context["trace_digest"] == trace["provenance_hash"]
+    assert len(context["context_sha256"]) == 64
     assert context["packet_relations"][0]["byte_range"] == [0, 64]
     assert context["packet_relations"][0]["etag_sha256"] == "a" * 64
     assert context["raw_payload_forwarded"] is False
@@ -71,3 +71,10 @@ def test_probe_adapter_rejects_float_metadata_and_oversized_probe():
 def test_probe_adapter_rejects_unknown_interpreter_system():
     with pytest.raises(ValueError, match="not supported"):
         call(make_trace(), system="unknown-system")
+
+
+def test_packet_ranges_cannot_exceed_the_remote_source():
+    trace = make_trace()
+    trace["packets"][0]["byte_range"] = [0, 4097]
+    with pytest.raises(ValueError, match="byte_range"):
+        call(trace)
