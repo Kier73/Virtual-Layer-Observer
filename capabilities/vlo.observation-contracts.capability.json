@@ -100,20 +100,7 @@
     "schema": "vl.contract.v1",
     "type": "object"
   },
-  "intention": {
-    "domain": "structural-observation",
-    "goal": "Validate structural observation packets and emit content-addressed observation traces.",
-    "operations": [
-      "validate-observation",
-      "hash-observation",
-      "emit-trace"
-    ],
-    "tags": [
-      "peer-export",
-      "strict-envelope",
-      "structural-observation"
-    ]
-  },
+  "intention": "Validate structural observation packets and emit content-addressed observation traces. Domain: structural-observation. Operations: validate-observation, hash-observation, emit-trace. Tags: peer-export, strict-envelope, structural-observation.",
   "invariants": [
     "deterministic",
     "fail_closed",
@@ -212,7 +199,7 @@
     "created_at": "2026-12-30T03:34:42.740Z",
     "created_by": "Kier73 capability mesh",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "3c0c8244c70fb2e9a56169c02a34aad639f941e8d2972873597cbce94bbe11dd",
+    "envelope_sha256": "e851e6c77fed0a4abf0b2ca4458e9bad9a5280dd477d49f83b4b7a0cc55d2512",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "producer": "Kier73/Virtual-Layer-Observer",
