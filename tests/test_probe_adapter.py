@@ -1,4 +1,5 @@
 import hashlib
+import struct
 
 import pytest
 
@@ -59,7 +60,7 @@ def test_probe_adapter_rejects_provenance_and_ratio_mismatch():
 
 def test_probe_adapter_rejects_float_metadata_and_oversized_probe():
     trace = make_trace()
-    trace["metadata"] = {"unsafe": 0.5}
+    trace["metadata"] = {"unsafe": struct.unpack(">d", bytes.fromhex("3fe0000000000000"))[0]}
     with pytest.raises(ValueError, match="floating-point"):
         call(trace)
     trace = make_trace()
