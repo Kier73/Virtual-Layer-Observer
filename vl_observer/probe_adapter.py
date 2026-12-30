@@ -5,6 +5,8 @@ observer-frame identifiers, and trace provenance remain in the typed context.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Any, Mapping
 
 from .contracts import ObservationPacket, ObservationTrace
@@ -86,7 +88,13 @@ def build_probe_request(
         if not isinstance(byte_range, (list, tuple)) or len(byte_range) != 2:
             raise ValueError(f"packets[{index}].byte_range must contain two offsets")
         start, end = byte_range
-        if type(start) is not int or type(end) is not int or start < 0 or end < start:
+        if (
+            type(start) is not int
+            or type(end) is not int
+            or start < 0
+            or end < start
+            or end > remote_total_bytes
+        ):
             raise ValueError(f"packets[{index}].byte_range is invalid")
         packet_id = packet.get("packet_id")
         observer_frame_id = packet.get("observer_frame_id")
@@ -142,10 +150,24 @@ def build_probe_request(
     if max_probe_bytes > remote_total_bytes:
         raise ValueError("max_probe_bytes exceeds the remote source size")
 
+    context_payload = {
+        "metadata": dict(metadata),
+        "packet_relations": packet_relations,
+    }
+    context_sha256 = hashlib.sha256(
+        json.dumps(
+            context_payload,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+    ).hexdigest()
+
     return {
         "schema": "vl.contract.v1",
         "system": system,
         "probe_context": {
+            "context_sha256": context_sha256,
             "trace_id": trace_id,
             "trace_digest": provenance_hash,
             "modality": modality,
