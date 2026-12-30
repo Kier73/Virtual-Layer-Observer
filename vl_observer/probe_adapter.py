@@ -164,7 +164,6 @@ def build_probe_request(
     ).hexdigest()
 
     return {
-        "schema": "vl.contract.v1",
         "system": system,
         "probe_context": {
             "context_sha256": context_sha256,
